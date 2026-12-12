@@ -20,15 +20,15 @@ use App\Http\Controllers\PaymentController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
-    Route::post('auth/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
-    Route::post('auth/forgot-password', [AuthController::class, 'forgotPassword'])->middleware('throttle:3,1');
+    Route::post('auth/login', [AuthController::class, 'login'])->middleware('throttle:5,1,dn_nhansu');
+    Route::post('auth/forgot-password', [AuthController::class, 'forgotPassword'])->middleware('throttle:3,1,quen_mk');
     Route::post('auth/reset-password', [AuthController::class, 'resetPassword']);
 
     // Module 9: tài khoản khách hàng
     Route::prefix('public/customer')->group(function () {
-        Route::post('register', [CustomerAuthController::class, 'register'])->middleware('throttle:3,1');
-        Route::post('verify', [CustomerAuthController::class, 'verify'])->middleware('throttle:10,1');
-        Route::post('login', [CustomerAuthController::class, 'login'])->middleware('throttle:5,1');
+        Route::post('register', [CustomerAuthController::class, 'register'])->middleware('throttle:3,1,kh_dang_ky');
+        Route::post('verify', [CustomerAuthController::class, 'verify'])->middleware('throttle:10,1,kh_xac_thuc');
+        Route::post('login', [CustomerAuthController::class, 'login'])->middleware('throttle:5,1,kh_dang_nhap');
     });
 
     Route::middleware(['auth:sanctum', 'khach'])->prefix('customer')->group(function () {
@@ -44,13 +44,13 @@ Route::prefix('v1')->group(function () {
     });
 
     // Module 6: cổng công khai, có giới hạn tần suất
-    Route::prefix('public')->middleware('throttle:30,1')->group(function () {
+    Route::prefix('public')->middleware('throttle:30,1,cong_khai')->group(function () {
         Route::get('owners', [PublicBookingController::class, 'owners']);
         Route::get('spa-services', [PublicBookingController::class, 'spa']);
         Route::get('bookings/slots', [PublicBookingController::class, 'slots']);
         Route::get('bookings/lookup', [PublicBookingController::class, 'lookup']);
-        Route::post('bookings', [PublicBookingController::class, 'store'])->middleware('throttle:6,1');
-        Route::post('bookings/cancel', [PublicBookingController::class, 'cancel'])->middleware('throttle:10,1');
+        Route::post('bookings', [PublicBookingController::class, 'store'])->middleware('throttle:6,1,dat_lich');
+        Route::post('bookings/cancel', [PublicBookingController::class, 'cancel'])->middleware('throttle:10,1,huy_lich');
     });
 
     Route::middleware(['auth:sanctum', 'nhan.su'])->group(function () {

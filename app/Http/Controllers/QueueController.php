@@ -14,6 +14,8 @@ class QueueController extends Controller
     {
         $ds = HangDoiKham::with('thuCung.chuNuoi')
             ->whereIn('trangthai', ['CHO_KHAM', 'DANG_KHAM'])
+            ->whereNotIn('queue_id', LichHenKhach::whereNotNull('queue_id')
+                ->where('trang_thai', 'DA_XAC_NHAN')->whereDate('ngay_hen', '>', today())->select('queue_id'))
             ->get();
 
         $coHen = LichHenKhach::whereIn('queue_id', $ds->pluck('queue_id'))->pluck('queue_id')->flip();

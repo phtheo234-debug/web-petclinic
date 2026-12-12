@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
             KhoHangSeeder::class,
             PhauThuatSeeder::class,
             LoaiVacXinSeeder::class,
+            ThongTinThuocSeeder::class,
             DuLieuMauSeeder::class,
         ]);
     }

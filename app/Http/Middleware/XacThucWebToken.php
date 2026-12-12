@@ -12,7 +12,7 @@ class XacThucWebToken
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $token = $request->cookie('petclinic_token');
+        $token = $request->cookie('petclinic_token') ?: $request->bearerToken();
         $pat = $token ? PersonalAccessToken::findToken($token) : null;
         $user = $pat?->tokenable instanceof \App\Models\NguoiDung ? $pat->tokenable : null;
 
