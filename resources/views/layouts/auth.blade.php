@@ -8,11 +8,12 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/petclinic.css') }}">
+<style>.pc-brand,.pc-auth-side a{color:#fff!important}</style>
 </head>
 <body>
 <div class="pc-auth">
     <aside class="pc-auth-side">
-        <a class="pc-brand text-white" href="/">
+        <a class="pc-brand text-white" href="/" style="color:#fff" style="color:#fff">
             <span class="pc-logo" style="background:var(--pc-sun);color:#3b2a00"><i class="fas fa-paw"></i></span>{{ config('app.name') }}
         </a>
         <div>

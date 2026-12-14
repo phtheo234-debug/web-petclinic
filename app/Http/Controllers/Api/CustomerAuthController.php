@@ -18,8 +18,8 @@ use Illuminate\Validation\ValidationException;
 
 class CustomerAuthController extends Controller
 {
-    private const MK_REGEX = '/^(?=.*[A-Za-z])(?=.*\d)\S{6,50}$/';
-    private const MK_TB = 'Mật khẩu từ 6 ký tự, gồm chữ cái và chữ số, không có khoảng trắng.';
+    private const MK_REGEX = '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_])\S{8,50}$/';
+    private const MK_TB = 'Mật khẩu từ 8 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt, không có khoảng trắng.';
     private const OTP_GIAY = 300; // OTP hiệu lực 5 phút
 
     private function khoa(string $phone): string

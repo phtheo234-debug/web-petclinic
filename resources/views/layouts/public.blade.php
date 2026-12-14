@@ -12,7 +12,7 @@
 <body>
     <div class="pc-topbar">
         <div class="container d-flex flex-wrap justify-content-between">
-            <span><i class="fas fa-phone-alt mr-1"></i> Hotline: <a href="tel:0900000000">0900 000 000</a></span>
+            <span><i class="fas fa-phone-alt mr-1"></i> Hotline: <a href="tel:0900000000">0961 072 317</a></span>
             <span class="d-none d-md-inline"><i class="far fa-clock mr-1"></i> Ca sáng 07:00–11:00 · Ca chiều 14:00–17:00</span>
         </div>
     </div>
@@ -33,7 +33,7 @@
                     <li class="nav-item"><a class="nav-link" href="/#lien-he">Liên hệ</a></li>
                 </ul>
                 <a class="btn btn-sun mr-lg-2 mb-2 mb-lg-0" href="/#dat-lich"><i class="far fa-calendar-check mr-1"></i>Đặt lịch</a>
-                <a class="btn btn-outline-primary mr-lg-2 mb-2 mb-lg-0" href="/login-khach">Khách hàng</a> <a class="btn btn-outline-primary" href="/login">Nhân sự</a>
+                <a id="btnKhachMenu" id="btnKhachMenu" class="btn btn-outline-primary mr-lg-2 mb-2 mb-lg-0" href="/login-khach">Khách hàng</a> <a class="btn btn-outline-primary" href="/login">Nhân sự</a>
             </div>
         </div>
     </nav>
@@ -49,9 +49,9 @@
                 </div>
                 <div class="col-md-4 mb-3">
                     <h6 class="text-white">Liên hệ</h6>
-                    <div><i class="fas fa-map-marker-alt mr-2"></i>[Cập nhật địa chỉ phòng khám]</div>
-                    <div><i class="fas fa-phone-alt mr-2"></i>0900 000 000</div>
-                    <div><i class="far fa-envelope mr-2"></i>lienhe@petclinic.vn</div>
+                    <div><i class="fas fa-map-marker-alt mr-2"></i>Trâu Quỳ, Gia Lâm, Hà Nội</div>
+                    <div><i class="fas fa-phone-alt mr-2"></i>0961 072 317</div>
+                    <div><i class="far fa-envelope mr-2"></i>petclinc29@gmail.com</div>
                 </div>
                 <div class="col-md-3 mb-3">
                     <h6 class="text-white">Giờ làm việc</h6>
@@ -67,6 +67,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.2/js/bootstrap.bundle.min.js"></script>
     <script src="{{ asset('js/app.js') }}"></script>
-    @stack('scripts')
-</body>
+    <script>document.addEventListener('DOMContentLoaded',function(){if(localStorage.getItem('customer_token')){var b=document.getElementById('btnKhachMenu');if(b){b.href='/account';b.innerHTML='<i class="fas fa-user mr-1"></i>Tài khoản của tôi';}}});</script>
+@stack('scripts')
+<script>if (localStorage.getItem('customer_token')) { var b = document.getElementById('btnKhachMenu'); if (b) { b.href = '/account'; b.innerHTML = '<i class=\
 </html>

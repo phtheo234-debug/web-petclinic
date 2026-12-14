@@ -15,6 +15,7 @@
 
 @push('scripts')
 <script>
+    if (PC.ktoken()) window.location.href = '/account';
     var id = function (i) { return document.getElementById(i); };
     function vao() {
         var btn = id('btn'); PC.nutBan(btn, true, 'Đang đăng nhập...');
