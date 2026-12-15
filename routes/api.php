@@ -29,6 +29,8 @@ Route::prefix('v1')->group(function () {
         Route::post('register', [CustomerAuthController::class, 'register'])->middleware('throttle:3,1,kh_dang_ky');
         Route::post('verify', [CustomerAuthController::class, 'verify'])->middleware('throttle:10,1,kh_xac_thuc');
         Route::post('login', [CustomerAuthController::class, 'login'])->middleware('throttle:5,1,kh_dang_nhap');
+        Route::post('forgot-password', [CustomerAuthController::class, 'forgotPassword'])->middleware('throttle:3,1,kh_quen_mk');
+        Route::post('reset-password', [CustomerAuthController::class, 'resetPassword'])->middleware('throttle:5,1,kh_dat_lai_mk');
     });
 
     Route::middleware(['auth:sanctum', 'khach'])->prefix('customer')->group(function () {
