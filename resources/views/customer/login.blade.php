@@ -7,10 +7,11 @@
 <div id="tb"></div>
 <div id="frm">
     <div class="form-group"><label for="dd">Số điện thoại hoặc email</label><input id="dd" class="form-control" autofocus></div>
-    <div class="form-group"><label for="mk">Mật khẩu</label><input id="mk" type="password" class="form-control" autocomplete="current-password"><small class="text-mute">Tối thiểu 6 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt (vd: @, #, $, !).</small></div>
+    <div class="form-group"><label for="mk">Mật khẩu</label><input id="mk" type="password" class="form-control" autocomplete="current-password"></div>
     <button id="btn" class="btn btn-primary btn-block">Đăng nhập</button>
 </div>
-<p class="text-center mt-3 mb-0">Chưa có tài khoản? <a href="/register">Đăng ký</a></p>
+<p class="text-center mt-2 mb-0"><a href="/quen-mat-khau-khach">Quên mật khẩu?</a></p>
+<p class="text-center mt-2 mb-0">Chưa có tài khoản? <a href="/register">Đăng ký</a></p>
 @endsection
 
 @push('scripts')
