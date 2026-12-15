@@ -86,9 +86,10 @@ class AuthController extends Controller
         $d = $request->validate([
             'email' => 'required|email',
             'otp' => 'required|digits:6',
-            'mat_khau_moi' => 'required|string',
+            'mat_khau_moi' => 'required|string|confirmed',
         ], [
             'otp.digits' => 'Mã OTP gồm 6 chữ số.',
+            'mat_khau_moi.confirmed' => 'Nhập lại mật khẩu mới chưa khớp.',
         ]);
 
         $email = strtolower(trim($d['email']));
