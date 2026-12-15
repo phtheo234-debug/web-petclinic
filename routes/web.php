@@ -45,7 +45,7 @@ Route::middleware('web.token')->group(function () {
     Route::post('/medical/queue', [QueueController::class, 'them'])->middleware('web.role:QUAN_TRI,NHAN_VIEN');
     Route::put('/medical/queue/{id}/note', [QueueController::class, 'capNhatGhiChu'])->middleware('web.role:QUAN_TRI,NHAN_VIEN');
     Route::post('/medical/queue/{id}/start', [QueueController::class, 'batDau'])->middleware('web.role:QUAN_TRI,BAC_SI');
-    Route::delete('/medical/queue/{id}', [QueueController::class, 'huy'])->middleware('web.role:QUAN_TRI,NHAN_VIEN');
+    Route::post('/medical/queue/{id}/move-to-end', [QueueController::class, 'dayCuoi'])->middleware('web.role:QUAN_TRI,NHAN_VIEN');
     Route::post('/medical/queue/register', [QueueController::class, 'dangKy'])->middleware('web.role:QUAN_TRI,NHAN_VIEN');
     Route::post('/medical/queue/{id}/enter', [QueueController::class, 'vaoHangDoi'])->middleware('web.role:QUAN_TRI,NHAN_VIEN');
 });
