@@ -9,6 +9,7 @@ Route::view('/login', 'auth.login');
 Route::view('/forgot-password', 'auth.forgot');
 Route::view('/register', 'customer.register');
 Route::view('/login-khach', 'customer.login');
+Route::view('/quen-mat-khau-khach', 'customer.forgot');
 Route::view('/account', 'customer.account');
 
 Route::middleware('web.token')->group(function () {
