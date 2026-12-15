@@ -54,7 +54,7 @@
         <button class="btn btn-primary mb-4" id="btnHs">Lưu thay đổi</button>
         <h6 class="text-mute">Đổi mật khẩu</h6>
         <div class="row">
-            <div class="col-sm-4 form-group"><label class="req">Mật khẩu hiện tại</label><input id="m_cu" type="password" class="form-control"><small class="text-mute">Tối thiểu 6 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt (vd: @, #, $, !).</small></div>
+            <div class="col-sm-4 form-group"><label class="req">Mật khẩu hiện tại</label><input id="m_cu" type="password" class="form-control"></div>
             <div class="col-sm-4 form-group"><label class="req">Mật khẩu mới</label><input id="m_moi" type="password" class="form-control"><small class="text-mute">Tối thiểu 6 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt (vd: @, #, $, !).</small></div>
             <div class="col-sm-4 form-group"><label class="req">Nhập lại</label><input id="m_xn" type="password" class="form-control"><small class="text-mute">Tối thiểu 6 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt (vd: @, #, $, !).</small></div>
         </div>
