@@ -96,7 +96,7 @@
             var ghi = (h.ghi_chu_tiep_nhan ? '<div class="small"><i class="far fa-clipboard mr-1"></i>Tiếp nhận: ' + E(h.ghi_chu_tiep_nhan) + '</div>' : '') +
                 (h.ghi_chu ? '<div class="small"><i class="fas fa-exclamation-circle mr-1 text-danger"></i>Ưu tiên: ' + E(h.ghi_chu) + '</div>' : '');
             var nut = (CO_GHI_CHU ? '<button class="btn btn-sm btn-outline-primary mr-1" data-act="note" data-id="' + h.queue_id + '" data-note="' + E(h.ghi_chu || '') + '">Ghi chú</button>' : '') +
-                ((CO_GHI_CHU && !dk) ? '<button class="btn btn-sm btn-outline-danger mr-1" data-act="huy" data-id="' + h.queue_id + '">Hủy ca</button>' : '') +
+                ((CO_GHI_CHU && !dk) ? '<button class="btn btn-sm btn-outline-danger mr-1" title="Chỉ sử dụng khi đã gọi khám nhưng khách không có mặt" data-act="day-cuoi" data-id="' + h.queue_id + '">Đưa xuống cuối hàng đợi</button>' : '') +
                 ((CO_BAT_DAU && !dk) ? '<button class="btn btn-sm btn-primary" data-act="start" data-id="' + h.queue_id + '">Bắt đầu khám</button>' : '');
             return '<div class="card mb-2"><div class="card-body d-flex justify-content-between flex-wrap">' +
                 '<div><div><strong>' + E(p.mathucung) + ' · ' + E(p.ten_thucung) + '</strong> <span class="text-mute">(' + E(p.loai) + (p.cannang != null ? ', ' + p.cannang + ' kg' : '') + ')</span></div>' +
@@ -116,11 +116,11 @@
                 if (res.ok) tai();
             });
         }
-        if (b.dataset.act === 'huy') {
-            if (!confirm('Hủy ca khám này khỏi hàng đợi?')) return;
-            return PC.api('DELETE', '/medical/queue/' + b.dataset.id).then(function (res) {
+        if (b.dataset.act === 'day-cuoi') {
+            if (!confirm('Thú cưng đã được gọi khám nhưng không có mặt?\n\nCa khám sẽ được giữ nguyên và chuyển xuống cuối hàng đợi.')) return;
+            return PC.api('POST', '/medical/queue/' + b.dataset.id + '/move-to-end').then(function (res) {
                 PC.alert('tb', res.ok ? 'success' : 'danger', res.ok ? res.data.message : PC.loi(res));
-                tai();
+                if (res.ok) tai();
             });
         }
         if (b.dataset.act === 'start') {
