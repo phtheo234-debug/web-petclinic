@@ -7,9 +7,9 @@ use Illuminate\Support\Facades\Hash;
 
 class MatKhau
 {
-    const REGEX = '/^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z\d\s])\S{6,10}$/';
+    const REGEX = '/^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)(?=.*[^A-Za-z0-9\\s])\\S{6,}$/';
 
-    public const THONG_BAO = 'Mật khẩu phải dài 6–10 ký tự, không có khoảng trắng, gồm chữ cái, chữ số và ký tự đặc biệt.';
+    public const THONG_BAO = 'Mật khẩu phải có tối thiểu 6 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt (vd: @, #, $, !), không có khoảng trắng.';
 
     public static function dat(string $matKhau): bool
     {
