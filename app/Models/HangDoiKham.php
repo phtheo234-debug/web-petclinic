@@ -10,7 +10,11 @@ class HangDoiKham extends Model
     protected $primaryKey = 'queue_id';
 
     protected $fillable = [
-        'pet_id', 'created_by', 'ghi_chu', 'ghi_chu_tiep_nhan', 'trangthai', 'invoice_id',
+        'pet_id', 'created_by', 'ghi_chu', 'ghi_chu_tiep_nhan', 'trangthai', 'invoice_id', 'day_cuoi_luc',
+    ];
+
+    protected $casts = [
+        'day_cuoi_luc' => 'datetime',
     ];
 
     public function thuCung()
