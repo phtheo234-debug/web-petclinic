@@ -56,7 +56,7 @@
         <div class="row">
             <div class="col-sm-4 form-group"><label class="req">Mật khẩu hiện tại</label><input id="m_cu" type="password" class="form-control"></div>
             <div class="col-sm-4 form-group"><label class="req">Mật khẩu mới</label><input id="m_moi" type="password" class="form-control"><small class="text-mute">Tối thiểu 6 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt (vd: @, #, $, !).</small></div>
-            <div class="col-sm-4 form-group"><label class="req">Nhập lại</label><input id="m_xn" type="password" class="form-control"><small class="text-mute">Tối thiểu 6 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt (vd: @, #, $, !).</small></div>
+            <div class="col-sm-4 form-group"><label class="req">Nhập lại</label><input id="m_xn" type="password" class="form-control"></div>
         </div>
         <button class="btn btn-outline-primary" id="btnMk">Đổi mật khẩu</button>
     </div></div>
