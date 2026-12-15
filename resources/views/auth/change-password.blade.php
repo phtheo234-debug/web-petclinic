@@ -21,7 +21,6 @@
         <div class="form-group">
             <label for="xn">Nhập lại mật khẩu mới</label>
             <input id="xn" type="password" class="form-control" autocomplete="new-password">
-            <small class="text-mute">Tối thiểu 6 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt (vd: @, #, $, !).</small>
         </div>
         <button id="btn" class="btn btn-primary">Đổi mật khẩu</button>
     </div>
