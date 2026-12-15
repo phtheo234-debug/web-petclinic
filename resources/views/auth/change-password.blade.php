@@ -11,15 +11,17 @@
         <div class="form-group">
             <label for="cu">Mật khẩu hiện tại</label>
             <input id="cu" type="password" class="form-control" autocomplete="current-password">
+            <small class="text-mute">Tối thiểu 6 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt (vd: @, #, $, !).</small>
         </div>
         <div class="form-group">
             <label for="moi">Mật khẩu mới</label>
             <input id="moi" type="password" class="form-control" autocomplete="new-password">
-            <small class="text-mute">6–10 ký tự, không khoảng trắng, gồm chữ cái, chữ số và ký tự đặc biệt; khác mật khẩu cũ và không trùng mật khẩu tài khoản khác.</small>
+            <small class="text-mute">Tối thiểu 6 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt (vd: @, #, $, !). Mật khẩu mới phải khác mật khẩu cũ và không trùng mật khẩu tài khoản khác.</small>
         </div>
         <div class="form-group">
             <label for="xn">Nhập lại mật khẩu mới</label>
             <input id="xn" type="password" class="form-control" autocomplete="new-password">
+            <small class="text-mute">Tối thiểu 6 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt (vd: @, #, $, !).</small>
         </div>
         <button id="btn" class="btn btn-primary">Đổi mật khẩu</button>
     </div>
