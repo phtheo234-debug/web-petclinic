@@ -7,6 +7,7 @@ use App\Models\ChuNuoi;
 use App\Models\HoaDon;
 use App\Models\LichSuDiem;
 use App\Models\TaiKhoanKhach;
+use App\Support\MatKhau;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
@@ -18,8 +19,6 @@ use Illuminate\Validation\ValidationException;
 
 class CustomerAuthController extends Controller
 {
-    private const MK_REGEX = '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_])\S{8,50}$/';
-    private const MK_TB = 'Mật khẩu từ 8 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt, không có khoảng trắng.';
     private const OTP_GIAY = 300; // OTP hiệu lực 5 phút
 
     private function khoa(string $phone): string
@@ -62,8 +61,8 @@ class CustomerAuthController extends Controller
             'mat_khau.confirmed' => 'Hai mật khẩu chưa khớp.',
         ]);
 
-        if (!preg_match(self::MK_REGEX, $d['mat_khau'])) {
-            $this->loi('mat_khau', self::MK_TB);
+        if (!MatKhau::dat($d['mat_khau'])) {
+            $this->loi('mat_khau', MatKhau::THONG_BAO);
         }
 
         $email = strtolower(trim($d['email']));
@@ -251,8 +250,8 @@ class CustomerAuthController extends Controller
         if (!Hash::check($d['mat_khau_cu'], $acc->mat_khau)) {
             return response()->json(['message' => 'Mật khẩu hiện tại không đúng.'], 400);
         }
-        if (!preg_match(self::MK_REGEX, $d['mat_khau_moi'])) {
-            return response()->json(['message' => self::MK_TB], 422);
+        if (!MatKhau::dat($d['mat_khau_moi'])) {
+            return response()->json(['message' => MatKhau::THONG_BAO], 422);
         }
         if (Hash::check($d['mat_khau_moi'], $acc->mat_khau)) {
             return response()->json(['message' => 'Mật khẩu mới phải khác mật khẩu cũ.'], 422);
