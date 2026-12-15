@@ -11,8 +11,8 @@
     <div class="form-group"><label for="email" class="req">Email (nhận mã OTP)</label><input id="email" type="email" class="form-control" autocomplete="email"></div>
     <div class="form-group"><label for="ho_ten" class="req">Họ và tên</label><input id="ho_ten" class="form-control" autocomplete="name"></div>
     <div class="form-group"><label for="mk" class="req">Mật khẩu</label><input id="mk" type="password" class="form-control" autocomplete="new-password">
-        <small class="text-mute">Từ 8 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt (vd: @, #, $, !).</small></div>
-    <div class="form-group"><label for="mk2" class="req">Nhập lại mật khẩu</label><input id="mk2" type="password" class="form-control" autocomplete="new-password"></div>
+        <small class="text-mute">Tối thiểu 6 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt (vd: @, #, $, !).</small></div>
+    <div class="form-group"><label for="mk2" class="req">Nhập lại mật khẩu</label><input id="mk2" type="password" class="form-control" autocomplete="new-password"><small class="text-mute">Tối thiểu 6 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt (vd: @, #, $, !).</small></div>
     <button id="btnGui" class="btn btn-primary btn-block">Gửi mã OTP</button>
 </div>
 
