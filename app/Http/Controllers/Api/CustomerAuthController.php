@@ -197,7 +197,7 @@ class CustomerAuthController extends Controller
                     "Mã OTP đặt lại mật khẩu Pet Clinic của bạn là: {$otp}. Mã có hiệu lực trong 5 phút.",
                     fn ($m) => $m->to($account->email)->subject('Mã OTP đặt lại mật khẩu khách hàng')
                 );
-            } catch (\\Throwable $e) {
+            } catch (\Throwable $e) {
                 report($e);
             }
         }
