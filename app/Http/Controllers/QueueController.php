@@ -31,6 +31,9 @@ class QueueController extends Controller
             $b = $hen->get($h->queue_id);
             if ($h->trangthai === 'DANG_KHAM') {
                 $nhom = 0; $khoa = $h->updated_at?->timestamp ?? 0;
+            } elseif ($h->day_cuoi_luc) {
+                $nhom = 2;
+                $khoa = $h->day_cuoi_luc->getTimestamp() + ((int) $h->day_cuoi_luc->format('u') / 1000000);
             } elseif ($b) {
                 $nhom = 1;
                 $gio = Carbon::parse($b->ngay_hen->toDateString() . ' ' . ($b->gio_bat_dau ?: '00:00'));
@@ -44,6 +47,7 @@ class QueueController extends Controller
                 'nhom' => $nhom, 'khoa' => $khoa, 'queue_id' => $h->queue_id, 'trangthai' => $h->trangthai,
                 'ghi_chu' => $h->ghi_chu, 'ghi_chu_tiep_nhan' => $h->ghi_chu_tiep_nhan,
                 'co_lich_hen' => (bool) $b, 'gio_hen' => $b?->gio_bat_dau, 'da_thu_phi' => (bool) $h->invoice_id,
+                'da_day_cuoi' => (bool) $h->day_cuoi_luc,
                 'den_luc' => $h->created_at,
                 'pet' => $h->thuCung?->only(['pet_id', 'mathucung', 'ten_thucung', 'loai', 'giong', 'cannang']),
                 'chu_nuoi' => $h->thuCung?->chuNuoi?->only(['ho_ten', 'phone']),
@@ -156,18 +160,21 @@ class QueueController extends Controller
             : response()->json(['message' => 'Đã bắt đầu ca khám.'] + $ketQua);
     }
 
-    public function huy(int $id)
+    public function dayCuoi(int $id)
     {
         $loi = DB::transaction(function () use ($id) {
             $h = HangDoiKham::lockForUpdate()->findOrFail($id);
-            if (!in_array($h->trangthai, ['CHO_DONG_PHI', 'CHO_KHAM'], true)) return 'Chỉ hủy được ca chưa bắt đầu khám.';
-            if ($h->invoice_id) return 'Ca này đã thu phí khám trước nên không thể hủy. Hãy hoàn tất lượt khám.';
-            LichHenKhach::where('queue_id', $id)->where('trang_thai', 'DA_XAC_NHAN')->update(['trang_thai' => 'DA_HUY', 'huy_luc' => now()]);
-            LichHenKhach::where('queue_id', $id)->update(['queue_id' => null]);
-            $h->delete();
+
+            if ($h->trangthai !== 'CHO_KHAM') {
+                return 'Chỉ chuyển xuống cuối hàng đợi đối với ca đang chờ khám.';
+            }
+
+            $h->update(['day_cuoi_luc' => now()]);
             return null;
         });
 
-        return $loi ? response()->json(['message' => $loi], 422) : response()->json(['message' => 'Đã hủy ca khám.']);
+        return $loi
+            ? response()->json(['message' => $loi], 422)
+            : response()->json(['message' => 'Đã chuyển ca xuống cuối hàng đợi. Thông tin và hóa đơn được giữ nguyên.']);
     }
 }
