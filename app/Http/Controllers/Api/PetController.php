@@ -54,9 +54,9 @@ class PetController extends Controller
             if ($act && $act->trangthai === 'DANG_KHAM') {
                 $nhom = 0; $khoa = 0;
             } elseif ($lh && $lh->ngay_hen->isToday()) {
-                $nhom = 1; $khoa = abs($slot->timestamp - $now->timestamp);
+                $nhom = 1; $khoa = $slot->timestamp; // lịch hẹn hôm nay: theo giờ hẹn
             } elseif ($act && !$coHenGanVoiHang->has($act->queue_id)) {
-                $nhom = 2; $khoa = $act->created_at?->timestamp ?? 0;
+                $nhom = 1; $khoa = $act->created_at?->timestamp ?? 0; // tiếp nhận không hẹn: theo giờ tiếp nhận, xếp chung nhóm với lịch hẹn hôm nay
             } elseif ($lh) {
                 $nhom = 3; $khoa = $slot->timestamp;
             } else {
@@ -72,7 +72,7 @@ class PetController extends Controller
                 'trangthai' => $p->trangthai, 'trangthai_kham' => $tt, 'queue_id' => $act?->queue_id, 'queue_trangthai' => $act?->trangthai,
                 'phi_truoc' => $act ? ($act->invoice_id ? 'DA_DONG' : 'CHUA_DONG') : null,
                 'chu_nuoi' => $p->chuNuoi?->only(['owner_id', 'ho_ten', 'phone']),
-                'lich_hen' => $lh ? $lh->only(['ma_lich_hen', 'ngay_hen', 'gio_bat_dau', 'loai_dich_vu']) : null,
+                'lich_hen' => $lh ? ['ma_lich_hen' => $lh->ma_lich_hen, 'ngay_hen' => $lh->ngay_hen->toDateString(), 'gio_bat_dau' => $lh->gio_bat_dau, 'loai_dich_vu' => $lh->loai_dich_vu] : null,
             ];
         })->sortBy([['nhom', 'asc'], ['khoa', 'asc']])->values()->take(100);
 

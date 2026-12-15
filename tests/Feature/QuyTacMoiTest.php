@@ -83,23 +83,51 @@ class QuyTacMoiTest extends TestCase
         $this->postJson('/medical/queue/' . $ds[0]['queue_id'] . '/enter')->assertStatus(422); // chưa đến ngày hẹn
     }
 
-    public function test_thu_tu_uu_tien_lich_hen_hom_nay_truoc_khach_khong_dat_lich(): void
+    /** Dựng hàng đợi lúc 12:00: Milo tiếp nhận không hẹn, Mướp có lịch hẹn hôm nay lúc 09:00. */
+    private function thuTuHangDoi(int $gioTiepNhan): array
     {
+        $this->travelTo(today()->setTime(12, 0));
         $milo = ThuCung::where('mathucung', 'TC0001')->firstOrFail();
         $muop = ThuCung::where('mathucung', 'TC0002')->firstOrFail();
 
         $a = HangDoiKham::create(['pet_id' => $milo->pet_id, 'trangthai' => 'CHO_KHAM']);
-        $a->forceFill(['created_at' => now()->subHours(2)])->save();
+        $a->forceFill(['created_at' => today()->setTime($gioTiepNhan, 0)])->save();
         $b = HangDoiKham::create(['pet_id' => $muop->pet_id, 'trangthai' => 'CHO_KHAM']);
         LichHenKhach::create([
             'ma_lich_hen' => 'PCTEST00001', 'owner_id' => $muop->owner_id, 'pet_id' => $muop->pet_id, 'queue_id' => $b->queue_id,
-            'loai_dich_vu' => 'MEDICAL', 'ngay_hen' => today(), 'ca_hen' => 'SANG', 'gio_bat_dau' => '08:00', 'trang_thai' => 'DA_XAC_NHAN',
+            'loai_dich_vu' => 'MEDICAL', 'ngay_hen' => today(), 'ca_hen' => 'SANG', 'gio_bat_dau' => '09:00', 'trang_thai' => 'DA_XAC_NHAN',
         ]);
 
         $this->dangNhapNhanSu('nhanvien01');
         $ma = fn ($ds) => collect($ds)->map(fn ($x) => $x['pet']['mathucung'] ?? $x['mathucung'])->values()->all();
 
-        $this->assertSame(['TC0002', 'TC0001'], $ma($this->getJson('/medical/queue')->json('data')));
-        $this->assertSame(['TC0002', 'TC0001'], array_slice($ma($this->getJson('/api/v1/pets')->json('data')), 0, 2));
+        return [$ma($this->getJson('/medical/queue')->json('data')), array_slice($ma($this->getJson('/api/v1/pets')->json('data')), 0, 2)];
+    }
+
+    public function test_tiep_nhan_truoc_gio_hen_thi_dung_truoc(): void
+    {
+        [$hang, $pets] = $this->thuTuHangDoi(8); // tiếp nhận 08:00, lịch hẹn 09:00
+        $this->assertSame(['TC0001', 'TC0002'], $hang);
+        $this->assertSame(['TC0001', 'TC0002'], $pets);
+    }
+
+    public function test_lich_hen_som_hon_gio_tiep_nhan_thi_dung_truoc(): void
+    {
+        [$hang, $pets] = $this->thuTuHangDoi(10); // tiếp nhận 10:00, lịch hẹn 09:00
+        $this->assertSame(['TC0002', 'TC0001'], $hang);
+        $this->assertSame(['TC0002', 'TC0001'], $pets);
+    }
+
+    public function test_ngay_hen_hien_thi_khong_bi_lech_mot_ngay(): void
+    {
+        $ngay = now()->addDays(3)->toDateString();
+        $this->postJson('/api/v1/public/bookings', [
+            'phone' => '0901234567', 'pet_id' => ThuCung::where('mathucung', 'TC0001')->value('pet_id'),
+            'loai_dich_vu' => 'MEDICAL', 'ngay_hen' => $ngay, 'ca_hen' => 'SANG', 'gio_bat_dau' => '09:00',
+        ])->assertCreated();
+
+        $this->dangNhapNhanSu('nhanvien01');
+        $milo = collect($this->getJson('/api/v1/pets')->json('data'))->firstWhere('mathucung', 'TC0001');
+        $this->assertSame($ngay, $milo['lich_hen']['ngay_hen']); // dạng YYYY-MM-DD thuần, không kèm múi giờ
     }
 }

@@ -121,3 +121,22 @@
   };
   w.PC = PC;
 })(window);
+/* Nút hiện/ẩn mật khẩu cho mọi ô mật khẩu */
+document.addEventListener('DOMContentLoaded', function () {
+  Array.prototype.forEach.call(document.querySelectorAll('input[type="password"]'), function (inp) {
+    var w = document.createElement('div');
+    w.className = 'pc-pw';
+    inp.parentNode.insertBefore(w, inp);
+    w.appendChild(inp);
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'pc-eye'; b.tabIndex = -1;
+    b.setAttribute('aria-label', 'Hiện mật khẩu'); b.title = 'Hiện/ẩn mật khẩu';
+    b.innerHTML = '<i class="fas fa-eye"></i>';
+    b.addEventListener('click', function () {
+      var an = inp.type === 'password';
+      inp.type = an ? 'text' : 'password';
+      b.innerHTML = '<i class="fas fa-eye' + (an ? '-slash' : '') + '"></i>';
+    });
+    w.appendChild(b);
+  });
+});

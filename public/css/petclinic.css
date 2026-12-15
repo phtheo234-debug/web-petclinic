@@ -103,3 +103,8 @@ label.req::after{content:" *";color:var(--pc-coral);font-weight:700}
   box-shadow:0 6px 18px rgba(11,63,69,.3);cursor:pointer;display:none;align-items:center;justify-content:center;z-index:1050;transition:transform .15s}
 .pc-top:hover{transform:translateY(-3px)}
 .pc-top.show{display:flex}
+/* Ô mật khẩu có nút hiện/ẩn */
+.pc-pw{position:relative}
+.pc-pw .form-control{padding-right:2.8rem}
+.pc-eye{position:absolute;right:.35rem;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--pc-mute);width:2.2rem;height:2.2rem;border-radius:.5rem;cursor:pointer}
+.pc-eye:hover{color:var(--pc-700);background:var(--pc-100)}

@@ -179,7 +179,6 @@
             '<div class="col-md-4 form-group"><label>Ghi chú</label><input id="vxGhi" class="form-control"></div>' +
             '<div class="col-12 small text-mute">Hệ thống tự thêm đúng 1 liều vắc-xin tương ứng vào đơn.</div></div></div></div>' +
             '<button class="btn btn-primary" id="btnLuuPhieu"><i class="fas fa-save mr-1"></i>Lưu phiếu khám và kết thúc lượt khám</button> ' +
-            '<button class="btn btn-outline-primary ml-2" id="btnLuuIn" type="button"><i class="fas fa-print mr-1"></i>Lưu và in phiếu khám</button>' +
             '</div>';
         themDong();
     }
@@ -223,7 +222,6 @@
         var x = e.target.closest('.xoa-thuoc');
         if (x) return x.closest('.dong-thuoc').remove();
         if (e.target.closest('#btnLuuPhieu')) luuPhieu(e.target.closest('#btnLuuPhieu'));
-        if (e.target.closest('#btnLuuIn')) luuPhieu(e.target.closest('#btnLuuIn'), true);
     });
 
     function luuPhieu(btn, inLuon) {

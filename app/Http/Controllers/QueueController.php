@@ -34,9 +34,10 @@ class QueueController extends Controller
             } elseif ($b) {
                 $nhom = 1;
                 $gio = Carbon::parse($b->ngay_hen->toDateString() . ' ' . ($b->gio_bat_dau ?: '00:00'));
-                $khoa = abs($gio->timestamp - $now->timestamp);
+                $khoa = $gio->timestamp; // lịch hẹn: theo giờ hẹn
             } else {
-                $nhom = 2; $khoa = $h->created_at?->timestamp ?? 0;
+                $nhom = 1;
+                $khoa = $h->created_at?->timestamp ?? 0; // không hẹn: theo giờ tiếp nhận
             }
 
             return [

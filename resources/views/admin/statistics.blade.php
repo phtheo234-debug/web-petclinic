@@ -18,6 +18,10 @@
         <div class="col-md-3 mb-2" id="gTu" style="display:none"><label>Từ ngày</label><input id="tu" type="date" class="form-control"></div>
         <div class="col-md-3 mb-2" id="gDen" style="display:none"><label>Đến ngày</label><input id="den" type="date" class="form-control"></div>
         <div class="col-md-2 mb-2"><button id="btnXem" class="btn btn-primary btn-block"><i class="fas fa-chart-bar mr-1"></i>Xem báo cáo</button></div>
+        <div class="col-md-3 mb-2"><div class="btn-group btn-block">
+            <button id="btnExcel" type="button" class="btn btn-outline-primary"><i class="fas fa-file-excel mr-1"></i>Xuất Excel</button>
+            <button id="btnInBC" type="button" class="btn btn-outline-primary"><i class="fas fa-print mr-1"></i>In / Lưu PDF</button>
+        </div></div>
     </div>
     <div class="small text-mute" id="kyText"></div>
 </div></div>
@@ -71,7 +75,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
     var E = PC.esc, id = function (i) { return document.getElementById(i); };
-    var chLine = null, chPie = null;
+    var chLine = null, chPie = null, last = null;
     var TEN = { PHI_KHAM: 'Phí khám', PHAU_THUAT: 'Phẫu thuật', THUOC: 'Thuốc', VAC_XIN: 'Vắc-xin', LUU_TRU: 'Lưu trú', DICH_VU_SPA: 'Dịch vụ Spa', THUC_AN: 'Thức ăn', DO_DUNG: 'Đồ dùng' };
     var KHO = { THUOC: 'Thuốc', VAC_XIN: 'Vắc-xin', THUC_AN: 'Thức ăn', DO_DUNG: 'Đồ dùng' };
     var MAU = ['#0f5c63', '#1a8a8f', '#f2b84b', '#e76f51', '#7cc6b8', '#d99a2b', '#5b8def', '#a78bfa'];
@@ -105,6 +109,7 @@
     }
 
     function ve(d) {
+        last = d;
         id('kyText').textContent = 'Kỳ báo cáo: ' + PC.ngay(d.tu) + ' – ' + PC.ngay(d.den) + ' · Kỳ trước: ' + PC.ngay(d.ky_truoc.tu) + ' – ' + PC.ngay(d.ky_truoc.den);
         id('dt').textContent = PC.tien(d.doanh_thu);
         id('hd').textContent = d.so_hoa_don;
@@ -175,6 +180,61 @@
         });
     }
 
+    /* ===== Xuất báo cáo ===== */
+    function xuatExcel() {
+        if (!last) return PC.alert('tb', 'warning', 'Hãy bấm Xem báo cáo trước khi xuất.');
+        var d = last, tong = d.co_cau.reduce(function (s, x) { return s + x.so_tien; }, 0);
+        var h = function (a) { return '<tr>' + a.map(function (c) { return '<td>' + E(c) + '</td>'; }).join('') + '</tr>'; };
+        var rows = [
+            h(['BÁO CÁO DOANH THU - PET CLINIC']),
+            h(['Kỳ báo cáo', PC.ngay(d.tu) + ' - ' + PC.ngay(d.den)]),
+            h(['Kỳ trước', PC.ngay(d.ky_truoc.tu) + ' - ' + PC.ngay(d.ky_truoc.den)]),
+            h(['']),
+            h(['Tổng doanh thu (đ)', d.doanh_thu]), h(['Số hóa đơn đã thanh toán', d.so_hoa_don]), h(['Số ca khám', d.so_ca_kham]),
+            h(['Doanh thu kỳ trước (đ)', d.ky_truoc.doanh_thu]), h(['Tăng trưởng so với kỳ trước (%)', d.tang_truong === null ? 'Kỳ trước chưa có doanh thu' : d.tang_truong]),
+            h(['']), h(['CƠ CẤU THEO NHÓM CHI PHÍ']), h(['Nhóm', 'Doanh thu (đ)', 'Tỷ trọng (%)'])
+        ];
+        d.co_cau.forEach(function (x) { rows.push(h([TEN[x.loai], x.so_tien, tong ? (x.so_tien / tong * 100).toFixed(1) : '0.0'])); });
+        rows.push(h(['Tổng', tong, ''])); rows.push(h(['']));
+        rows.push(h(['DOANH THU THEO THỜI GIAN'])); rows.push(h(['Thời gian', 'Doanh thu (đ)', 'Số hóa đơn']));
+        d.chuoi.forEach(function (x) { rows.push(h([x.nhan, x.doanh_thu, x.so_hoa_don])); });
+
+        var html = '<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body><table border="1">' + rows.join('') + '</table></body></html>';
+        var blob = new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = 'bao-cao-doanh-thu-' + d.tu + '_' + d.den + '.xls';
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    }
+
+    function inBaoCao() {
+        if (!last) return PC.alert('tb', 'warning', 'Hãy bấm Xem báo cáo trước khi in.');
+        var d = last, tong = d.co_cau.reduce(function (s, x) { return s + x.so_tien; }, 0);
+        var bangCC = d.co_cau.map(function (x) {
+            return '<tr><td>' + E(TEN[x.loai]) + '</td><td class="r">' + PC.tien(x.so_tien) + '</td><td class="r">' + (tong ? (x.so_tien / tong * 100).toFixed(1) : '0.0') + '%</td></tr>';
+        }).join('');
+        var bangTG = d.chuoi.map(function (x) {
+            return '<tr><td>' + E(x.nhan) + '</td><td class="r">' + PC.tien(x.doanh_thu) + '</td><td class="r">' + x.so_hoa_don + '</td></tr>';
+        }).join('');
+        var tt = d.tang_truong === null ? 'Kỳ trước chưa có doanh thu' : (d.tang_truong >= 0 ? '+' : '') + d.tang_truong + '%';
+        var w = window.open('', '_blank');
+        w.document.write('<html><head><title>Báo cáo doanh thu</title><style>body{font-family:"Times New Roman",serif;padding:24px;font-size:14px}' +
+            'table{width:100%;border-collapse:collapse;margin:8px 0 16px}th,td{border:1px solid #444;padding:5px 8px}th{background:#e3f1ee}h2,h4{text-align:center;margin:4px 0}.r{text-align:right}img{max-width:100%}.cot{display:flex;gap:12px}.cot>div{flex:1;text-align:center}</style></head><body>' +
+            '<h4>PET CLINIC</h4><h2>BÁO CÁO DOANH THU</h2>' +
+            '<p style="text-align:center">Kỳ báo cáo: <b>' + PC.ngay(d.tu) + ' - ' + PC.ngay(d.den) + '</b> · Kỳ trước: ' + PC.ngay(d.ky_truoc.tu) + ' - ' + PC.ngay(d.ky_truoc.den) + '</p>' +
+            '<table><tr><th>Tổng doanh thu</th><th>Số hóa đơn</th><th>Số ca khám</th><th>So với kỳ trước</th></tr>' +
+            '<tr><td class="r"><b>' + PC.tien(d.doanh_thu) + '</b></td><td class="r">' + d.so_hoa_don + '</td><td class="r">' + d.so_ca_kham + '</td><td class="r">' + tt + '</td></tr></table>' +
+            '<div class="cot"><div><b>Doanh thu theo thời gian</b><br><img src="' + chLine.toBase64Image() + '"></div><div><b>Cơ cấu theo nhóm chi phí</b><br><img src="' + chPie.toBase64Image() + '"></div></div>' +
+            '<h4 style="text-align:left">Chi tiết theo nhóm chi phí</h4><table><tr><th>Nhóm</th><th>Doanh thu</th><th>Tỷ trọng</th></tr>' + bangCC +
+            '<tr><th>Tổng</th><th class="r">' + PC.tien(tong) + '</th><th></th></tr></table>' +
+            '<h4 style="text-align:left">Doanh thu theo thời gian</h4><table><tr><th>Thời gian</th><th>Doanh thu</th><th>Số hóa đơn</th></tr>' + bangTG + '</table>' +
+            '<p style="text-align:right;font-style:italic">In lúc ' + new Date().toLocaleString('vi-VN', { hour12: false }) + '</p></body></html>');
+        w.document.close();
+        setTimeout(function () { w.focus(); w.print(); }, 500);
+    }
+
+    id('btnExcel').addEventListener('click', xuatExcel);
+    id('btnInBC').addEventListener('click', inBaoCao);
     id('btnXem').addEventListener('click', xem);
     xem(); taiKho(); taiHetHan();
 </script>
