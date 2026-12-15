@@ -55,6 +55,7 @@
         <div class="modal-header"><h5 class="modal-title">Mật khẩu tạm</h5></div>
         <div class="modal-body">
             <p class="mb-1">Bàn giao mật khẩu này cho <strong id="tamTen"></strong>. Mật khẩu <u>chỉ hiển thị một lần</u>, nhân sự phải đổi ở lần đăng nhập đầu.</p>
+            <p class="small text-mute mb-0">Tối thiểu 6 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt (vd: @, #, $, !).</p>
             <h3 class="text-center my-3"><code id="tamMk"></code></h3>
         </div>
         <div class="modal-footer"><button class="btn btn-primary" data-dismiss="modal">Đã ghi lại</button></div>
