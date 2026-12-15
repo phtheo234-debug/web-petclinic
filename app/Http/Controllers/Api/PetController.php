@@ -10,6 +10,7 @@ use App\Models\LichSuTiemChung;
 use App\Models\PhieuKham;
 use App\Models\ThuCung;
 use App\Support\TiepNhan;
+use App\Services\DichVuThanhToan;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
