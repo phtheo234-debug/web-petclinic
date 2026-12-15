@@ -123,6 +123,7 @@ Route::prefix('v1')->group(function () {
             Route::middleware('role:QUAN_TRI,NHAN_VIEN')->group(function () {
                 Route::post('inventory/export', [InventoryController::class, 'export']);
                 Route::get('analytics/inventory-alerts', [InventoryController::class, 'canhBao']);
+                Route::get('analytics/expiry-alerts', [InventoryController::class, 'hetHan']);
             });
 
             // Module 6: Spa cho thú nội trú

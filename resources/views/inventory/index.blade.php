@@ -74,10 +74,10 @@
 
     function thongTin(i) {
         if (i.danhmuc !== 'THUOC' && i.danhmuc !== 'VAC_XIN') return '';
-        var het = i.han_su_dung && i.han_su_dung < hom(), dong = [];
+        var h = PC.hsdTrangThai(i.han_su_dung) || {}, het = !!h.cam, dong = [];
         if (i.dang_thuoc) dong.push(E(i.dang_thuoc));
         if (i.ngay_san_xuat) dong.push('NSX ' + PC.ngay(i.ngay_san_xuat));
-        if (i.han_su_dung) dong.push('<span class="' + (het ? 'text-danger font-weight-bold' : '') + '">HSD ' + PC.ngay(i.han_su_dung) + (het ? ' (đã hết hạn)' : '') + '</span>');
+        if (i.han_su_dung) dong.push('<span class="' + (het ? 'text-danger font-weight-bold' : (h.sap ? 'text-warning font-weight-bold' : '')) + '">HSD ' + PC.ngay(i.han_su_dung) + (h.het ? ' (đã hết hạn)' : (h.cam ? ' (còn ' + h.con + ' ngày, không được dùng)' : (h.sap ? ' (sắp hết hạn)' : ''))) + '</span>');
         return '<div class="small text-mute">' + dong.join(' · ') + '</div>' +
             (i.cong_dung ? '<div class="small">Công dụng: ' + E(i.cong_dung) + '</div>' : '') +
             (i.cach_dung ? '<div class="small">Cách dùng: ' + E(i.cach_dung) + '</div>' : '');

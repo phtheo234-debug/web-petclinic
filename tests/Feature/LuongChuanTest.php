@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\DanhMucPhauThuat;
+use App\Models\HangDoiKham;
 use App\Models\KhoHang;
 use App\Models\LichHenKhach;
 use App\Models\LoaiVacXin;
@@ -25,6 +26,17 @@ class LuongChuanTest extends TestCase
         $ds = $this->getJson('/medical/queue')->assertOk()->json('data');
 
         return collect($ds)->first(fn ($h) => ($h['pet']['mathucung'] ?? null) === $ma);
+    }
+
+    /** Đăng ký khám, đóng phí khám trước rồi vào hàng đợi (luồng mới). */
+    private function vaoHangDoi(array $pet): ?array
+    {
+        $this->assertNull($this->hangDoi($pet['mathucung']));
+        $this->postJson('/payment/prepay', ['pet_id' => $pet['pet_id'], 'phuongthucthanhtoan' => 'TIEN_MAT'])->assertCreated();
+        $q = HangDoiKham::where('pet_id', $pet['pet_id'])->firstOrFail();
+        $this->postJson('/medical/queue/' . $q->queue_id . '/enter')->assertOk();
+
+        return $this->hangDoi($pet['mathucung']);
     }
 
     private function kho(string $ten): KhoHang
@@ -103,7 +115,7 @@ class LuongChuanTest extends TestCase
         $this->assertSame(110000, (int) $r2->json('invoice.tongtien'));
 
         // TC 1.12: điểm +5 và +11 = 16; lịch hẹn hoàn thành
-        $this->assertSame(16, $this->diemKhach());
+        $this->assertSame(0, $this->diemKhach()); // đã bỏ tích điểm
         $this->assertSame('DA_HOAN_THANH', LichHenKhach::firstOrFail()->trang_thai);
     }
 
@@ -160,7 +172,7 @@ class LuongChuanTest extends TestCase
         $this->assertSame(39, $meo->fresh()->soluongton);
 
         // TC 2.8: +40 điểm
-        $this->assertSame(40, $this->diemKhach());
+        $this->assertSame(0, $this->diemKhach()); // đã bỏ tích điểm
 
         // Thanh toán lần hai không còn gì để thu
         $this->postJson('/api/v1/payment/checkout', ['pet_id' => $muop->pet_id, 'phuongthucthanhtoan' => 'TIEN_MAT'])->assertStatus(422);
@@ -176,7 +188,7 @@ class LuongChuanTest extends TestCase
             'ten_thucung' => 'Lu', 'loai' => 'Chó', 'gioitinh' => 'Đực', 'cannang' => 8.2, 'kham_benh' => true,
         ])->assertCreated()->json('pet');
         $this->assertMatchesRegularExpression('/^TC\d{4}$/', $lu['mathucung']);
-        $h = $this->hangDoi($lu['mathucung']);
+        $h = $this->vaoHangDoi($lu);
         $this->assertNotNull($h);
 
         // TC 3.2: bác sĩ chỉ định triệt sản chó đực 5-10kg => yêu cầu lồng ICU
@@ -198,7 +210,7 @@ class LuongChuanTest extends TestCase
         $this->postJson('/api/v1/boarding/requests/' . $yc['request_id'] . '/confirm', ['cage_id' => $yc['goi_y']['cage_id']])->assertOk();
 
         $r = $this->postJson('/api/v1/payment/checkout', ['pet_id' => $lu['pet_id'], 'phuongthucthanhtoan' => 'CHUYEN_KHOAN'])->assertCreated();
-        $this->assertSame(1100000, (int) $r->json('invoice.tongtien'));
+        $this->assertSame(1050000, (int) $r->json('invoice.tongtien')); // 50.000đ phí khám đã thu trước
 
         // TC 3.5 - 3.7: chuyển viện, không kê thuốc, không thu viện phí
         $bi = $this->postJson('/api/v1/pets', [
@@ -206,7 +218,7 @@ class LuongChuanTest extends TestCase
             'ten_thucung' => 'Bi', 'loai' => 'Mèo', 'cannang' => 3, 'kham_benh' => true,
         ])->assertCreated()->json('pet');
 
-        $hb = $this->hangDoi($bi['mathucung']);
+        $hb = $this->vaoHangDoi($bi);
         $this->dangNhapNhanSu('bacsi01');
         $this->postJson('/medical/queue/' . $hb['queue_id'] . '/start')->assertOk();
 

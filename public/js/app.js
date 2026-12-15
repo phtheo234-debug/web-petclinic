@@ -46,6 +46,12 @@
         return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
       });
     },
+    hsdTrangThai: function (s) {
+      if (!s) return null;
+      var d = new Date(String(s).slice(0, 10) + 'T00:00:00'), t = new Date(); t.setHours(0, 0, 0, 0);
+      var con = Math.round((d - t) / 86400000);
+      return { con: con, het: con < 0, cam: con < 15, sap: con < 92 };
+    },
     ngay: function (s) {
       if (!s) return '';
       var p = String(s).slice(0, 10).split('-');

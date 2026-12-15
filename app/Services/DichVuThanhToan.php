@@ -170,6 +170,9 @@ class DichVuThanhToan
                 self::loi('items', 'Chỉ được chọn dịch vụ Spa, thức ăn hoặc đồ dùng. Thuốc và vắc-xin phải qua đơn của bác sĩ.');
             }
             if ($k->danhmuc !== 'DICH_VU_SPA') {
+                if ($k->khongDuocSuDung()) {
+                    self::loi('items', "\"{$k->ten_sanpham}\" đã hết hạn hoặc còn dưới 15 ngày sử dụng, không được bán.");
+                }
                 if ($k->soluongton < $sl) {
                     self::loi('items', "Tồn kho \"{$k->ten_sanpham}\" không đủ (còn {$k->soluongton} {$k->donvitinh}).");
                 }
@@ -228,6 +231,7 @@ class DichVuThanhToan
     /** FR-CUS-05: 10.000đ = 1 điểm, mỗi hóa đơn cộng đúng một lần. */
     private static function tichDiem(HoaDon $hd): void
     {
+        return; // đã bỏ tính năng tích điểm
         if (!$hd->owner_id) {
             return;
         }
@@ -337,7 +341,7 @@ class DichVuThanhToan
         return DB::transaction(function () use ($petId, $pttt) {
             $pet = ThuCung::lockForUpdate()->findOrFail($petId);
 
-            $h = HangDoiKham::where('pet_id', $petId)->whereIn('trangthai', ['CHO_KHAM', 'DANG_KHAM'])
+            $h = HangDoiKham::where('pet_id', $petId)->whereIn('trangthai', ['CHO_DONG_PHI', 'CHO_KHAM', 'DANG_KHAM'])
                 ->whereNull('invoice_id')
                 ->whereNotIn('queue_id', LichHenKhach::whereNotNull('queue_id')
                     ->where('trang_thai', 'DA_XAC_NHAN')->whereDate('ngay_hen', '>', today())->select('queue_id'))

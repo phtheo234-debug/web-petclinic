@@ -108,7 +108,7 @@
             {{-- Đặt lịch --}}
             <div id="tabDat">
                 <div id="tbB"></div>
-                <label for="b_phone">Số điện thoại</label>
+                <label for="b_phone" class="req">Số điện thoại</label>
                 <div class="input-group mb-2">
                     <input id="b_phone" class="form-control" inputmode="tel" placeholder="Nhập số điện thoại để bắt đầu">
                     <div class="input-group-append"><button class="btn btn-primary" id="btnKiemTra">Tiếp tục</button></div>
@@ -116,29 +116,29 @@
                 <div id="formDat" style="display:none">
                     <div id="chuCu" class="alert alert-success py-2" style="display:none"></div>
                     <div id="boxChuMoi" class="row" style="display:none">
-                        <div class="col-sm-6 form-group"><label>Họ tên chủ nuôi</label><input id="b_ten" class="form-control"></div>
-                        <div class="col-sm-6 form-group"><label>Email (không bắt buộc)</label><input id="b_email" type="email" class="form-control"></div>
+                        <div class="col-sm-6 form-group"><label class="req">Họ tên chủ nuôi</label><input id="b_ten" class="form-control"></div>
+                        <div class="col-sm-6 form-group"><label>Email</label><input id="b_email" type="email" class="form-control"></div>
                     </div>
-                    <div class="form-group"><label>Thú cưng</label><select id="b_pet" class="form-control"></select></div>
+                    <div class="form-group"><label class="req">Thú cưng</label><select id="b_pet" class="form-control"></select></div>
                     <div id="boxPetMoi" class="row" style="display:none">
-                        <div class="col-sm-4 form-group"><label>Tên thú cưng</label><input id="np_ten" class="form-control"></div>
-                        <div class="col-sm-3 form-group"><label>Loài</label>
+                        <div class="col-sm-4 form-group"><label class="req">Tên thú cưng</label><input id="np_ten" class="form-control"></div>
+                        <div class="col-sm-3 form-group"><label class="req">Loài</label>
                             <select id="np_loai" class="form-control"><option>Chó</option><option>Mèo</option><option>Khác</option></select>
                         </div>
                         <div class="col-sm-3 form-group"><label>Giống</label><input id="np_giong" class="form-control"></div>
                         <div class="col-sm-2 form-group"><label>Cân nặng (kg)</label><input id="np_cn" type="number" min="0.1" step="0.1" class="form-control"></div>
                     </div>
-                    <label>Dịch vụ</label>
+                    <label class="req">Dịch vụ</label>
                     <div class="mb-2">
                         <div class="custom-control custom-radio custom-control-inline"><input type="radio" id="dv1" name="dv" value="MEDICAL" class="custom-control-input" checked><label class="custom-control-label" for="dv1">Khám bệnh</label></div>
                         <div class="custom-control custom-radio custom-control-inline"><input type="radio" id="dv2" name="dv" value="SPA" class="custom-control-input"><label class="custom-control-label" for="dv2">Spa</label></div>
                         <div class="custom-control custom-radio custom-control-inline"><input type="radio" id="dv3" name="dv" value="BOTH" class="custom-control-input"><label class="custom-control-label" for="dv3">Khám và Spa</label></div>
                     </div>
                     <div id="boxSpa" class="border rounded p-2 mb-3" style="display:none"></div>
-                    <div class="form-group"><label for="b_ngay">Ngày hẹn (từ ngày kia trở đi)</label><input id="b_ngay" type="date" class="form-control"></div>
-                    <label>Khung giờ <span class="text-mute small">(mỗi khung nhận tối đa 3 lịch)</span></label>
+                    <div class="form-group"><label for="b_ngay" class="req">Ngày hẹn (từ ngày kia trở đi)</label><input id="b_ngay" type="date" class="form-control"></div>
+                    <label class="req">Khung giờ <span class="text-mute small">(mỗi khung nhận tối đa 3 lịch)</span></label>
                     <div id="slots" class="mb-3"></div>
-                    <div class="form-group"><label for="b_gc">Ghi chú (không bắt buộc)</label><input id="b_gc" class="form-control" placeholder="Triệu chứng, yêu cầu đặc biệt..."></div>
+                    {{-- đã bỏ ô ghi chú --}}
                     <p class="small text-mute">Lịch được xác nhận tự động. Bạn có thể hủy chậm nhất lúc 17:00 ngày hôm trước ngày hẹn.</p>
                     <button class="btn btn-primary btn-block" id="btnDat"><i class="far fa-calendar-check mr-1"></i>Xác nhận đặt lịch</button>
                 </div>
@@ -248,11 +248,17 @@
     /* ----- bước 4: gửi ----- */
     id('btnDat').addEventListener('click', function () {
         var btn = this, dv = document.querySelector('input[name="dv"]:checked').value, pid = id('b_pet').value;
-        if (!slot) return PC.alert('tbB', 'danger', 'Vui lòng chọn một khung giờ.');
+        var thieu = [];
+        if (!id('b_phone').value.trim()) thieu.push('b_phone');
+        if (id('boxChuMoi').style.display !== 'none' && !id('b_ten').value.trim()) thieu.push('b_ten');
+        if (!pid && !id('np_ten').value.trim()) thieu.push('np_ten');
+        ['b_phone', 'b_ten', 'np_ten'].forEach(function (k) { id(k).classList.remove('is-invalid'); });
+        thieu.forEach(function (k) { id(k).classList.add('is-invalid'); });
+        if (thieu.length || !slot) return PC.alert('tbB', 'danger', 'Vui lòng nhập đầy đủ thông tin cần thiết.');
         var body = {
             phone: id('b_phone').value.trim(), ho_ten: id('b_ten').value || null, email: id('b_email').value || null,
             loai_dich_vu: dv, ngay_hen: id('b_ngay').value, ca_hen: caChon, gio_bat_dau: slot,
-            ghi_chu_kham: id('b_gc').value || null,
+            ghi_chu_kham: null,
             spa_ids: Array.prototype.map.call(document.querySelectorAll('.spa-cb:checked'), function (c) { return +c.value; })
         };
         if (pid) body.pet_id = +pid;

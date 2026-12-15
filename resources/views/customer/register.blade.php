@@ -7,17 +7,17 @@
 <div id="tb"></div>
 
 <div id="b1">
-    <div class="form-group"><label for="phone">Số điện thoại</label><input id="phone" class="form-control" inputmode="tel" autocomplete="tel"></div>
-    <div class="form-group"><label for="email">Email (nhận mã OTP)</label><input id="email" type="email" class="form-control" autocomplete="email"></div>
-    <div class="form-group"><label for="ho_ten">Họ và tên</label><input id="ho_ten" class="form-control" autocomplete="name"></div>
-    <div class="form-group"><label for="mk">Mật khẩu</label><input id="mk" type="password" class="form-control" autocomplete="new-password">
+    <div class="form-group"><label for="phone" class="req">Số điện thoại</label><input id="phone" class="form-control" inputmode="tel" autocomplete="tel"></div>
+    <div class="form-group"><label for="email" class="req">Email (nhận mã OTP)</label><input id="email" type="email" class="form-control" autocomplete="email"></div>
+    <div class="form-group"><label for="ho_ten" class="req">Họ và tên</label><input id="ho_ten" class="form-control" autocomplete="name"></div>
+    <div class="form-group"><label for="mk" class="req">Mật khẩu</label><input id="mk" type="password" class="form-control" autocomplete="new-password">
         <small class="text-mute">Từ 8 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt (vd: @, #, $, !).</small></div>
-    <div class="form-group"><label for="mk2">Nhập lại mật khẩu</label><input id="mk2" type="password" class="form-control" autocomplete="new-password"></div>
+    <div class="form-group"><label for="mk2" class="req">Nhập lại mật khẩu</label><input id="mk2" type="password" class="form-control" autocomplete="new-password"></div>
     <button id="btnGui" class="btn btn-primary btn-block">Gửi mã OTP</button>
 </div>
 
 <div id="b2" style="display:none">
-    <div class="form-group"><label for="otp">Mã OTP 6 số</label><input id="otp" class="form-control" inputmode="numeric" maxlength="6"></div>
+    <div class="form-group"><label for="otp" class="req">Mã OTP 6 số</label><input id="otp" class="form-control" inputmode="numeric" maxlength="6"></div>
     <button id="btnXn" class="btn btn-primary btn-block">Xác nhận và tạo tài khoản</button>
     <button id="btnLai" class="btn btn-link btn-block">Quay lại sửa thông tin</button>
 </div>

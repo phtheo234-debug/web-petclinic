@@ -56,6 +56,15 @@
     <h6 class="text-mute">Cảnh báo tồn kho thấp (từ <span id="ng">5</span> đơn vị trở xuống)</h6>
     <div id="dsKho"></div>
 </div></div>
+
+<div class="card mb-3"><div class="card-body">
+    <h6 class="text-mute">Cảnh báo sản phẩm sắp hết hạn sử dụng (dưới 3 tháng)</h6>
+    <p class="small text-mute">Sản phẩm còn dưới <span id="ngc">15</span> ngày hạn sử dụng không được kê hay bán nữa; hệ thống ưu tiên gợi ý sản phẩm có hạn gần nhất.</p>
+    <div class="table-responsive"><table class="table table-sm mb-0">
+        <thead><tr><th>Mã</th><th>Sản phẩm</th><th>Kho</th><th class="text-right">Tồn</th><th>Hạn sử dụng</th><th>Còn lại</th><th>Tình trạng</th></tr></thead>
+        <tbody id="dsHan"></tbody>
+    </table></div>
+</div></div>
 @endsection
 
 @push('scripts')
@@ -151,7 +160,22 @@
         });
     }
 
+    function taiHetHan() {
+        PC.api('GET', '/api/v1/analytics/expiry-alerts').then(function (res) {
+            var box = id('dsHan');
+            if (!res.ok) return (box.innerHTML = '<tr><td colspan="7" class="text-danger">' + E(PC.loi(res)) + '</td></tr>');
+            id('ngc').textContent = res.data.ngay_cam_dung;
+            var TT = { DA_HET_HAN: ['danger', 'Đã hết hạn'], KHONG_DUOC_DUNG: ['danger', 'Không được dùng (dưới 15 ngày)'], SAP_HET_HAN: ['warning', 'Sắp hết hạn (dưới 3 tháng)'] };
+            box.innerHTML = res.data.data.length ? res.data.data.map(function (x) {
+                var t = TT[x.tinh_trang];
+                return '<tr><td><code>' + E(x.masanpham) + '</code></td><td>' + E(x.ten_sanpham) + '</td><td>' + E(KHO[x.danhmuc] || x.danhmuc) + '</td>' +
+                    '<td class="text-right">' + x.soluongton + ' ' + E(x.donvitinh) + '</td><td>' + PC.ngay(x.han_su_dung) + '</td>' +
+                    '<td>' + (x.con_lai < 0 ? 'quá ' + (-x.con_lai) + ' ngày' : x.con_lai + ' ngày') + '</td><td><span class="badge badge-' + t[0] + '">' + t[1] + '</span></td></tr>';
+            }).join('') : '<tr><td colspan="7" class="text-center text-mute py-3">Không có sản phẩm nào sắp hết hạn.</td></tr>';
+        });
+    }
+
     id('btnXem').addEventListener('click', xem);
-    xem(); taiKho();
+    xem(); taiKho(); taiHetHan();
 </script>
 @endpush

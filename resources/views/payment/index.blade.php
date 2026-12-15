@@ -34,7 +34,7 @@
     <div class="col-lg-5 mb-3"><div class="card"><div class="card-body">
         <h6 class="text-mute">Giỏ hàng</h6>
         <div id="posGio"></div>
-        <div class="form-group mt-3"><label>SĐT khách (để tích điểm, không bắt buộc)</label><input id="posPhone" class="form-control" inputmode="tel"></div>
+        <div class="form-group mt-3"><label>Số điện thoại khách</label><input id="posPhone" class="form-control" inputmode="tel"></div>
         <div class="form-group"><label>Phương thức thanh toán</label>
             <select id="posPt" class="form-control"><option value="TIEN_MAT">Tiền mặt</option><option value="CHUYEN_KHOAN">Chuyển khoản</option><option value="THE">Thẻ</option></select></div>
         <button id="posBtn" class="btn btn-primary btn-block">Thanh toán</button>
@@ -228,7 +228,7 @@
             id('dsTruoc').innerHTML = ds.length ? ds.map(function (h) {
                 var p = h.pet || {}, c = h.chu_nuoi || {}, dk = h.trangthai === 'DANG_KHAM';
                 return '<div class="border rounded p-3 mb-2 d-flex justify-content-between flex-wrap align-items-center"><div>' +
-                    '<strong>' + E(p.mathucung) + ' · ' + E(p.ten_thucung) + '</strong> <span class="badge badge-' + (dk ? 'info' : 'warning') + '">' + (dk ? 'Đang khám' : 'Chờ khám') + '</span>' +
+                    '<strong>' + E(p.mathucung) + ' · ' + E(p.ten_thucung) + '</strong> <span class="badge badge-' + ({ DANG_KHAM: 'info', CHO_KHAM: 'warning', CHO_DONG_PHI: 'secondary' }[h.trangthai] || 'secondary') + '">' + ({ DANG_KHAM: 'Đang khám', CHO_KHAM: 'Chờ khám', CHO_DONG_PHI: 'Chờ đóng phí' }[h.trangthai] || h.trangthai) + '</span>' +
                     '<div class="small text-mute">' + E(c.ho_ten) + ' · ' + E(c.phone) + '</div></div>' +
                     '<button class="btn btn-primary" data-pet="' + p.pet_id + '">Thu phí khám ' + PC.tien(h.phi) + '</button></div>';
             }).join('') : '<p class="text-mute mb-0">Không có ca nào đang chờ thu phí khám trước.</p>';

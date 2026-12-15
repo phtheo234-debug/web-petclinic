@@ -96,3 +96,5 @@ label { font-weight: 500; font-size: 0.9rem; }
 .pc-slot.on { background: var(--pc-sun); border-color: var(--pc-sun); color: #3b2a00; }
 .pc-slot.on small { color: #3b2a00; }
 .pc-slot:disabled { background: var(--pc-100); color: var(--pc-mute); text-decoration: line-through; cursor: not-allowed; }
+/* Nhãn trường bắt buộc */
+label.req::after{content:" *";color:var(--pc-coral);font-weight:700}

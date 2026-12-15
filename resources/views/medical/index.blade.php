@@ -135,8 +135,8 @@
     /* ================= Form phiếu khám ================= */
     function optThuoc(sel) {
         return '<option value="">-- Chọn thuốc / vắc-xin --</option>' + thuoc.map(function (i) {
-            return '<option value="' + i.item_id + '"' + (String(sel) === String(i.item_id) ? ' selected' : '') + '>' +
-                E(i.ten_sanpham) + (i.dang_thuoc ? ' [' + E(i.dang_thuoc) + ']' : '') + ' (' + (i.danhmuc === 'VAC_XIN' ? 'Vắc-xin' : 'Thuốc') + (i.han_su_dung ? ', HSD ' + PC.ngay(i.han_su_dung) : '') + ', tồn ' + i.soluongton + ' ' + E(i.donvitinh) + ')</option>';
+            return '<option value="' + i.item_id + '"' + (String(sel) === String(i.item_id) ? ' selected' : '') + (i.cam_dung ? ' disabled' : '') + '>' +
+                E(i.ten_sanpham) + (i.dang_thuoc ? ' [' + E(i.dang_thuoc) + ']' : '') + ' (' + (i.danhmuc === 'VAC_XIN' ? 'Vắc-xin' : 'Thuốc') + (i.han_su_dung ? ', HSD ' + PC.ngay(i.han_su_dung) + (i.cam_dung ? ' – KHÔNG DÙNG (dưới 15 ngày)' : '') : '') + ', tồn ' + i.soluongton + ' ' + E(i.donvitinh) + ')</option>';
         }).join('');
     }
 
@@ -349,7 +349,9 @@
             PC.api('GET', '/api/v1/vaccination-types'),
             PC.api('GET', '/api/v1/surgeries')
         ]).then(function (r) {
-            thuoc = ((r[0].data || {}).data || []).filter(function (i) { return i.danhmuc === 'THUOC' || i.danhmuc === 'VAC_XIN'; });
+            thuoc = ((r[0].data || {}).data || []).filter(function (i) { return i.danhmuc === 'THUOC' || i.danhmuc === 'VAC_XIN'; })
+                .map(function (i) { var h = PC.hsdTrangThai(i.han_su_dung) || {}; i.cam_dung = !!h.cam; return i; })
+                .sort(function (a, b) { return (+a.cam_dung - +b.cam_dung) || String(a.han_su_dung || '9999-12-31').localeCompare(String(b.han_su_dung || '9999-12-31')); });
             loaiVX = ((r[1].data || {}).data || []).map(function (v) {
                 return { vaccination_type_id: v.vaccination_type_id, name: v.name, inventory_item_id: v.inventory_item_id };
             });

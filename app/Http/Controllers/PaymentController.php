@@ -124,7 +124,7 @@ class PaymentController extends Controller
     public function prepayCandidates()
     {
         $ds = HangDoiKham::with('thuCung.chuNuoi')
-            ->whereIn('trangthai', ['CHO_KHAM', 'DANG_KHAM'])->whereNull('invoice_id')
+            ->whereIn('trangthai', ['CHO_DONG_PHI', 'CHO_KHAM', 'DANG_KHAM'])->whereNull('invoice_id')
             ->whereNotIn('queue_id', LichHenKhach::whereNotNull('queue_id')
                 ->where('trang_thai', 'DA_XAC_NHAN')->whereDate('ngay_hen', '>', today())->select('queue_id'))
             ->orderBy('created_at')->get()

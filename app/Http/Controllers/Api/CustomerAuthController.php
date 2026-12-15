@@ -157,7 +157,7 @@ class CustomerAuthController extends Controller
             $cu = HoaDon::where('owner_id', $owner->owner_id)->where('trangthai', 'DA_THANH_TOAN')
                 ->whereDoesntHave('lichSuDiem')->get();
             foreach ($cu as $hd) {
-                $diem = intdiv((int) $hd->tongtien, 10000);
+                $diem = 0 /* đã bỏ tích điểm */;
                 if ($diem > 0) {
                     LichSuDiem::create([
                         'account_id' => $acc->account_id, 'invoice_id' => $hd->invoice_id,

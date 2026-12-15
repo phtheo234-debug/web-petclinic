@@ -141,7 +141,7 @@ class MedicalController extends Controller
             if (!$k || !in_array($k->danhmuc, ['THUOC', 'VAC_XIN'], true)) {
                 $this->loi('items', 'Chỉ được kê thuốc hoặc vắc-xin từ kho.');
             }
-            if ($k->han_su_dung && $k->han_su_dung->lt(today())) {
+            if ($k->khongDuocSuDung()) {
                 $this->loi('items', "\"{$k->ten_sanpham}\" đã hết hạn sử dụng ({$k->han_su_dung->format('d/m/Y')}), không được kê.");
             }
             if ($k->soluongton < $g['soluong']) {

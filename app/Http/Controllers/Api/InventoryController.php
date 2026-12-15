@@ -59,6 +59,9 @@ class InventoryController extends Controller
             if ($item->danhmuc === 'DICH_VU_SPA') {
                 return ['loi' => 'Dịch vụ Spa không quản lý tồn kho, không thể xuất kho.', 'ma' => 400];
             }
+            if ($item->khongDuocSuDung()) {
+                return ['loi' => 'Sản phẩm đã hết hạn hoặc còn dưới 15 ngày hạn sử dụng, không được xuất.', 'ma' => 400];
+            }
             if ($item->soluongton < $d['required_qty']) {
                 return ['loi' => "Tồn kho không đủ (còn {$item->soluongton} {$item->donvitinh}).", 'ma' => 400];
             }
@@ -77,6 +80,29 @@ class InventoryController extends Controller
             'message' => 'Đã xuất kho. Tồn còn lại: ' . $kq['item']->soluongton . ' ' . $kq['item']->donvitinh . '.',
             'item' => $kq['item'],
         ]);
+    }
+
+    /** Sản phẩm còn dưới 3 tháng hạn sử dụng (kể cả đã hết hạn) mà vẫn còn tồn. */
+    public function hetHan()
+    {
+        $moc = today()->addMonthsNoOverflow(3);
+
+        $ds = KhoHang::whereIn('danhmuc', self::KHO)->whereNotNull('han_su_dung')
+            ->whereDate('han_su_dung', '<=', $moc)->where('soluongton', '>', 0)
+            ->orderBy('han_su_dung')->get()
+            ->map(function ($k) {
+                $han = \Carbon\Carbon::parse($k->han_su_dung)->startOfDay();
+                $con = (int) today()->diffInDays($han, false);
+
+                return [
+                    'item_id' => $k->item_id, 'masanpham' => $k->masanpham, 'ten_sanpham' => $k->ten_sanpham,
+                    'danhmuc' => $k->danhmuc, 'donvitinh' => $k->donvitinh, 'soluongton' => $k->soluongton,
+                    'han_su_dung' => $han->toDateString(), 'con_lai' => $con,
+                    'tinh_trang' => $con < 0 ? 'DA_HET_HAN' : ($con < KhoHang::NGAY_CAM_DUNG ? 'KHONG_DUOC_DUNG' : 'SAP_HET_HAN'),
+                ];
+            })->values();
+
+        return response()->json(['data' => $ds, 'ngay_cam_dung' => KhoHang::NGAY_CAM_DUNG]);
     }
 
     public function canhBao()

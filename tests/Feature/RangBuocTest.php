@@ -239,7 +239,7 @@ class RangBuocTest extends TestCase
             'phuongthucthanhtoan' => 'TIEN_MAT', 'trangthai' => 'DA_THANH_TOAN', 'ngaytao' => now(),
         ]);
 
-        $dk = ['phone' => '0944444444', 'email' => 'khac@example.com', 'ho_ten' => 'Lê Văn Cường', 'mat_khau' => 'abc123', 'mat_khau_confirmation' => 'abc123'];
+        $dk = ['phone' => '0944444444', 'email' => 'khac@example.com', 'ho_ten' => 'Lê Văn Cường', 'mat_khau' => 'Abc@1234', 'mat_khau_confirmation' => 'Abc@1234'];
 
         // Email khác email đã lưu của chủ nuôi: bị từ chối
         $this->postJson('/api/v1/public/customer/register', $dk)->assertStatus(422)->assertJsonValidationErrors(['email']);
@@ -255,6 +255,6 @@ class RangBuocTest extends TestCase
         Cache::put($khoa, $p, 300);
 
         $this->postJson('/api/v1/public/customer/verify', ['phone' => '0944444444', 'otp' => '123456'])->assertCreated();
-        $this->assertSame(25, (int) TaiKhoanKhach::where('phone', '0944444444')->value('diem_tich_luy'));
+        $this->assertSame(0, (int) TaiKhoanKhach::where('phone', '0944444444')->value('diem_tich_luy')); // đã bỏ tích điểm
     }
 }
