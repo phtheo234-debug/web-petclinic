@@ -11,7 +11,7 @@
         <div class="form-group">
             <label for="cu">Mật khẩu hiện tại</label>
             <input id="cu" type="password" class="form-control" autocomplete="current-password">
-            <small class="text-mute">Tối thiểu 6 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt (vd: @, #, $, !).</small>
+            
         </div>
         <div class="form-group">
             <label for="moi">Mật khẩu mới</label>
