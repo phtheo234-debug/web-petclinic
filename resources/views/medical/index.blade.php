@@ -92,7 +92,8 @@
             var nhan = (dk ? '<span class="badge badge-info mr-1">Đang khám</span>' : '<span class="badge badge-warning mr-1">Chờ khám</span>') +
                 (h.co_lich_hen ? '<span class="badge badge-primary mr-1">Có lịch hẹn</span>' : '') +
                 (h.da_thu_phi ? '<span class="badge badge-success mr-1">Đã thu phí khám</span>' : '') +
-                ((h.ghi_chu || h.ghi_chu_tiep_nhan) ? '<span class="badge badge-danger">Ưu tiên</span>' : '');
+                ((h.ghi_chu || h.ghi_chu_tiep_nhan) ? '<span class="badge badge-danger">Ưu tiên</span>' : '') +
+                (h.da_day_cuoi ? '<span class="badge badge-secondary">Đã chuyển xuống cuối</span>' : '');
             var ghi = (h.ghi_chu_tiep_nhan ? '<div class="small"><i class="far fa-clipboard mr-1"></i>Tiếp nhận: ' + E(h.ghi_chu_tiep_nhan) + '</div>' : '') +
                 (h.ghi_chu ? '<div class="small"><i class="fas fa-exclamation-circle mr-1 text-danger"></i>Ưu tiên: ' + E(h.ghi_chu) + '</div>' : '');
             var nut = (CO_GHI_CHU ? '<button class="btn btn-sm btn-outline-primary mr-1" data-act="note" data-id="' + h.queue_id + '" data-note="' + E(h.ghi_chu || '') + '">Ghi chú</button>' : '') +
