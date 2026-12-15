@@ -64,7 +64,12 @@ class PetController extends Controller
             }
 
             $cuoi = $cuoiCung->get($p->pet_id);
-            $tt = $act ? $act->trangthai : (($cuoi && $cuoi->trangthai === 'DA_KHAM' && $cuoi->updated_at?->isToday()) ? 'DA_KHAM' : 'KHONG_KHAM');
+            $daKham = !$act && $cuoi && $cuoi->trangthai === 'DA_KHAM';
+            // Chỉ trở về "Không khám" khi lượt khám đã hoàn tất và mọi khoản phí của thú cưng đã được thanh toán.
+            $conKhoanPhaiThu = $daKham && !empty(DichVuThanhToan::tongHop($p)['dong']);
+            $tt = $act
+                ? $act->trangthai
+                : (($daKham && $conKhoanPhaiThu) ? 'DA_KHAM' : 'KHONG_KHAM');
 
             return [
                 'nhom' => $nhom, 'khoa' => $khoa, 'pet_id' => $p->pet_id, 'mathucung' => $p->mathucung,
