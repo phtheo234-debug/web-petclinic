@@ -12,7 +12,6 @@
     <div class="form-group">
         <label for="mat_khau">Mật khẩu</label>
         <input id="mat_khau" type="password" class="form-control" autocomplete="current-password">
-        <small class="text-mute">Tối thiểu 6 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt (vd: @, #, $, !).</small>
     </div>
     <button id="btn" class="btn btn-primary btn-block">Đăng nhập</button>
     <p class="text-center mt-3 mb-0"><a href="/forgot-password">Quên mật khẩu?</a></p>
