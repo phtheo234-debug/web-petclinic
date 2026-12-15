@@ -93,7 +93,7 @@
             var hen = p.lich_hen ? '<span class="badge badge-primary">' + PC.ngay(p.lich_hen.ngay_hen) + ' ' + E(p.lich_hen.gio_bat_dau || '') + '</span>' : '<span class="text-mute">–</span>';
             var nut = '';
             if (CO_TN) {
-                if (!p.queue_id) nut = '<button class="btn btn-sm btn-outline-primary ml-1" data-act="dangky" data-id="' + p.pet_id + '">Đăng ký khám</button>';
+                if (!p.queue_id && p.trangthai_kham !== 'DA_KHAM') nut = '<button class="btn btn-sm btn-outline-primary ml-1" data-act="dangky" data-id="' + p.pet_id + '">Đăng ký khám</button>';
                 else if (p.queue_trangthai === 'CHO_DONG_PHI' && p.phi_truoc === 'DA_DONG') nut = '<button class="btn btn-sm btn-primary ml-1" data-act="vao" data-q="' + p.queue_id + '">Vào hàng đợi</button>';
                 else if (p.queue_trangthai === 'CHO_DONG_PHI') nut = '<button class="btn btn-sm btn-outline-danger ml-1" data-act="huy" data-q="' + p.queue_id + '">Hủy đăng ký</button>';
             }
