@@ -47,7 +47,7 @@
     <div class="form-inline mb-3"><label class="mr-2">Phương thức</label>
         <select id="truocPt" class="form-control form-control-sm"><option value="TIEN_MAT">Tiền mặt</option><option value="CHUYEN_KHOAN">Chuyển khoản</option><option value="THE">Thẻ</option></select></div>
     <div id="dsTruoc"></div>
-    <p class="small text-mute mb-0 mt-2">Phí khám đã thu trước sẽ được trừ khỏi bảng kê sau khi khám xong. Ca đã thu phí trước không thể hủy.</p>
+    <p class="small text-mute mb-0 mt-2">Phí khám đã thu trước sẽ được trừ khỏi bảng kê sau khi khám xong. Ca đã thu phí trước không thể hủy. Thu xong, vào trang Thú cưng và chủ nuôi bấm Vào hàng đợi để bác sĩ nhận ca.</p>
 </div></div></div>
 
 {{-- Modal hóa đơn --}}
@@ -229,7 +229,7 @@
                 var p = h.pet || {}, c = h.chu_nuoi || {}, dk = h.trangthai === 'DANG_KHAM';
                 return '<div class="border rounded p-3 mb-2 d-flex justify-content-between flex-wrap align-items-center"><div>' +
                     '<strong>' + E(p.mathucung) + ' · ' + E(p.ten_thucung) + '</strong> <span class="badge badge-' + ({ DANG_KHAM: 'info', CHO_KHAM: 'warning', CHO_DONG_PHI: 'secondary' }[h.trangthai] || 'secondary') + '">' + ({ DANG_KHAM: 'Đang khám', CHO_KHAM: 'Chờ khám', CHO_DONG_PHI: 'Chờ đóng phí' }[h.trangthai] || h.trangthai) + '</span>' +
-                    '<div class="small text-mute">' + E(c.ho_ten) + ' · ' + E(c.phone) + '</div></div>' +
+                    '<div class="small text-mute">' + E(c.ho_ten) + ' · ' + E(c.phone) + (h.lich_hen ? ' · <span class="badge badge-primary">Lịch hẹn ' + PC.ngay(h.lich_hen.ngay_hen) + ' ' + E(h.lich_hen.gio_bat_dau || '') + '</span>' : '') + '</div></div>' +
                     '<button class="btn btn-primary" data-pet="' + p.pet_id + '">Thu phí khám ' + PC.tien(h.phi) + '</button></div>';
             }).join('') : '<p class="text-mute mb-0">Không có ca nào đang chờ thu phí khám trước.</p>';
         });

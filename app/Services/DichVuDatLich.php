@@ -161,7 +161,7 @@ class DichVuDatLich
                     'created_by' => null,
                     'ghi_chu_tiep_nhan' => 'Lịch hẹn ' . $ma . ' lúc ' . $gio . ' ngày ' . Carbon::parse($d['ngay_hen'])->format('d/m/Y')
                         . (!empty($d['ghi_chu_kham']) ? ': ' . $d['ghi_chu_kham'] : ''),
-                    'trangthai' => 'CHO_KHAM',
+                    'trangthai' => 'CHO_DONG_PHI',
                 ])->queue_id;
             }
 
@@ -195,7 +195,7 @@ class DichVuDatLich
             if ($hang && $hang->invoice_id) {
                 self::loi('ma_lich_hen', 'Lịch này đã thu phí khám trước nên không thể hủy qua hệ thống. Vui lòng liên hệ phòng khám.');
             }
-            if ($hang && $hang->trangthai !== 'CHO_KHAM') {
+            if ($hang && !in_array($hang->trangthai, ['CHO_DONG_PHI', 'CHO_KHAM'], true)) {
                 self::loi('ma_lich_hen', 'Bác sĩ đã bắt đầu khám, không thể hủy lịch.');
             }
             if (!self::choPhepHuy($b)) {

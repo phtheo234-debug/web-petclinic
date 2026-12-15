@@ -51,22 +51,22 @@ class RangBuocTest extends TestCase
 
     public function test_bat_buoc_doi_mat_khau_lan_dau_va_quy_tac_mat_khau(): void
     {
-        $token = $this->postJson('/api/v1/auth/login', ['username' => 'admin', 'mat_khau' => 'Admin@123'])
+        $token = $this->postJson('/api/v1/auth/login', ['username' => 'nhanvien01', 'mat_khau' => 'Nhanvien@1'])
             ->assertOk()->assertJsonPath('phai_doimatkhau', true)->json('token');
         $this->app['auth']->forgetGuards();
         $this->withHeader('Authorization', 'Bearer ' . $token)->withHeader('Accept', 'application/json');
 
-        $this->getJson('/api/v1/admin/users')->assertForbidden()->assertJsonPath('phai_doimatkhau', true);
+        $this->getJson('/api/v1/pets')->assertForbidden()->assertJsonPath('phai_doimatkhau', true);
 
         $this->putJson('/api/v1/users/change-password', [
-            'mat_khau_cu' => 'Admin@123', 'mat_khau_moi' => 'abc', 'mat_khau_moi_confirmation' => 'abc',
+            'mat_khau_cu' => 'Nhanvien@1', 'mat_khau_moi' => 'abc', 'mat_khau_moi_confirmation' => 'abc',
         ])->assertStatus(422);
 
         $this->putJson('/api/v1/users/change-password', [
-            'mat_khau_cu' => 'Admin@123', 'mat_khau_moi' => 'Admin#456', 'mat_khau_moi_confirmation' => 'Admin#456',
+            'mat_khau_cu' => 'Nhanvien@1', 'mat_khau_moi' => 'Admin#456', 'mat_khau_moi_confirmation' => 'Admin#456',
         ])->assertOk();
 
-        $this->getJson('/api/v1/admin/users')->assertOk();
+        $this->getJson('/api/v1/pets')->assertOk();
     }
 
     public function test_xuat_kho_khong_vuot_ton_va_canh_bao_hang_sap_het(): void

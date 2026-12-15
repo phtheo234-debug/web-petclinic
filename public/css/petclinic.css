@@ -98,3 +98,8 @@ label { font-weight: 500; font-size: 0.9rem; }
 .pc-slot:disabled { background: var(--pc-100); color: var(--pc-mute); text-decoration: line-through; cursor: not-allowed; }
 /* Nhãn trường bắt buộc */
 label.req::after{content:" *";color:var(--pc-coral);font-weight:700}
+/* Nút lên đầu trang */
+.pc-top{position:fixed;right:22px;bottom:26px;width:52px;height:52px;border-radius:50%;border:0;background:var(--pc-sun);color:#3b2a00;font-size:1.25rem;
+  box-shadow:0 6px 18px rgba(11,63,69,.3);cursor:pointer;display:none;align-items:center;justify-content:center;z-index:1050;transition:transform .15s}
+.pc-top:hover{transform:translateY(-3px)}
+.pc-top.show{display:flex}

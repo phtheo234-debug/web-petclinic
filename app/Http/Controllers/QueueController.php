@@ -113,6 +113,10 @@ class QueueController extends Controller
             $h = HangDoiKham::lockForUpdate()->findOrFail($id);
             if ($h->trangthai !== 'CHO_DONG_PHI') return 'Chỉ đưa vào hàng đợi các ca đã đăng ký khám.';
             if (!$h->invoice_id) return 'Chưa thu phí khám trước nên chưa thể vào hàng đợi.';
+            if (LichHenKhach::where('queue_id', $id)->where('trang_thai', 'DA_XAC_NHAN')->whereDate('ngay_hen', '>', today())->exists()) {
+                return 'Chưa đến ngày hẹn của ca này, chưa thể vào hàng đợi.';
+            }
+
             $h->update(['trangthai' => 'CHO_KHAM']);
             return null;
         });

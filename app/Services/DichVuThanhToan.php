@@ -343,8 +343,6 @@ class DichVuThanhToan
 
             $h = HangDoiKham::where('pet_id', $petId)->whereIn('trangthai', ['CHO_DONG_PHI', 'CHO_KHAM', 'DANG_KHAM'])
                 ->whereNull('invoice_id')
-                ->whereNotIn('queue_id', LichHenKhach::whereNotNull('queue_id')
-                    ->where('trang_thai', 'DA_XAC_NHAN')->whereDate('ngay_hen', '>', today())->select('queue_id'))
                 ->orderBy('queue_id')->lockForUpdate()->first();
 
             if (!$h) {

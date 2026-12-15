@@ -6,7 +6,7 @@
         <span class="pc-chip"><i class="fas fa-shield-alt"></i>Bác sĩ thú y giàu kinh nghiệm</span>
         <span class="pc-chip"><i class="far fa-calendar-check"></i>Đặt lịch theo khung giờ</span>
         <h1 class="mt-3 mb-3">Chăm sóc thú cưng như người thân trong gia đình</h1>
-        <p class="lead mb-4">Khám bệnh, tiêm phòng, Spa, nội trú và phẫu thuật. Tạo tài khoản để đặt lịch, hủy lịch đúng hạn và tích điểm sau mỗi lần thanh toán.</p>
+        <p class="lead mb-4">Khám bệnh, tiêm phòng, Spa, nội trú và phẫu thuật. Tạo tài khoản để đặt lịch nhanh và hủy lịch đúng hạn.</p>
         <a href="#dat-lich" class="btn btn-sun btn-lg mr-2 mb-2"><i class="far fa-calendar-check mr-1"></i>Đặt lịch hẹn</a>
         <a href="#dich-vu" class="btn btn-outline-light btn-lg mb-2">Xem dịch vụ</a>
     </div>

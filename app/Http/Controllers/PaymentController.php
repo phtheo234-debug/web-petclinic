@@ -125,18 +125,28 @@ class PaymentController extends Controller
     {
         $ds = HangDoiKham::with('thuCung.chuNuoi')
             ->whereIn('trangthai', ['CHO_DONG_PHI', 'CHO_KHAM', 'DANG_KHAM'])->whereNull('invoice_id')
-            ->whereNotIn('queue_id', LichHenKhach::whereNotNull('queue_id')
-                ->where('trang_thai', 'DA_XAC_NHAN')->whereDate('ngay_hen', '>', today())->select('queue_id'))
-            ->orderBy('created_at')->get()
-            ->map(fn ($h) => [
+            ->orderBy('created_at')->get();
+
+        $hen = LichHenKhach::whereIn('queue_id', $ds->pluck('queue_id'))
+            ->where('trang_thai', 'DA_XAC_NHAN')->get()->keyBy('queue_id');
+
+        $kq = $ds->map(function ($h) use ($hen) {
+            $b = $hen->get($h->queue_id);
+
+            return [
                 'queue_id' => $h->queue_id,
                 'trangthai' => $h->trangthai,
                 'pet' => $h->thuCung?->only(['pet_id', 'mathucung', 'ten_thucung', 'loai']),
                 'chu_nuoi' => $h->thuCung?->chuNuoi?->only(['ho_ten', 'phone']),
                 'phi' => DichVuThanhToan::PHI_KHAM,
-            ])->values();
+                'lich_hen' => $b ? ['ngay_hen' => $b->ngay_hen->toDateString(), 'gio_bat_dau' => $b->gio_bat_dau] : null,
+                'sap_xep' => $b
+                    ? $b->ngay_hen->toDateString() . ' ' . ($b->gio_bat_dau ?: '00:00')
+                    : $h->created_at->format('Y-m-d H:i'),
+            ];
+        })->sortBy('sap_xep')->values();
 
-        return response()->json(['data' => $ds]);
+        return response()->json(['data' => $kq]);
     }
 
     public function prepay(Request $request)

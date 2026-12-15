@@ -133,8 +133,9 @@
     });
 
     /* ================= Form phiếu khám ================= */
-    function optThuoc(sel) {
-        return '<option value="">-- Chọn thuốc / vắc-xin --</option>' + thuoc.map(function (i) {
+    function optThuoc(sel, vx) {
+        var dsOpt = thuoc.filter(function (i) { return vx ? i.danhmuc === 'VAC_XIN' : i.danhmuc === 'THUOC'; });
+        return '<option value="">' + (vx ? '-- Vắc-xin --' : '-- Chọn thuốc --') + '</option>' + dsOpt.map(function (i) {
             return '<option value="' + i.item_id + '"' + (String(sel) === String(i.item_id) ? ' selected' : '') + (i.cam_dung ? ' disabled' : '') + '>' +
                 E(i.ten_sanpham) + (i.dang_thuoc ? ' [' + E(i.dang_thuoc) + ']' : '') + ' (' + (i.danhmuc === 'VAC_XIN' ? 'Vắc-xin' : 'Thuốc') + (i.han_su_dung ? ', HSD ' + PC.ngay(i.han_su_dung) + (i.cam_dung ? ' – KHÔNG DÙNG (dưới 15 ngày)' : '') : '') + ', tồn ' + i.soluongton + ' ' + E(i.donvitinh) + ')</option>';
         }).join('');
@@ -177,7 +178,8 @@
             '<div class="col-md-3 form-group"><label>Hẹn tiêm nhắc lại</label><input id="vxHen" type="date" class="form-control"></div>' +
             '<div class="col-md-4 form-group"><label>Ghi chú</label><input id="vxGhi" class="form-control"></div>' +
             '<div class="col-12 small text-mute">Hệ thống tự thêm đúng 1 liều vắc-xin tương ứng vào đơn.</div></div></div></div>' +
-            '<button class="btn btn-primary" id="btnLuuPhieu"><i class="fas fa-save mr-1"></i>Lưu phiếu khám và kết thúc lượt khám</button>' +
+            '<button class="btn btn-primary" id="btnLuuPhieu"><i class="fas fa-save mr-1"></i>Lưu phiếu khám và kết thúc lượt khám</button> ' +
+            '<button class="btn btn-outline-primary ml-2" id="btnLuuIn" type="button"><i class="fas fa-print mr-1"></i>Lưu và in phiếu khám</button>' +
             '</div>';
         themDong();
     }
@@ -186,7 +188,7 @@
         var d = document.createElement('div');
         d.className = 'form-row mb-2 dong-thuoc';
         if (auto) d.dataset.auto = '1';
-        d.innerHTML = '<div class="col-md-5"><select class="form-control form-control-sm t-item"' + (auto ? ' disabled' : '') + '>' + optThuoc(itemId) + '</select></div>' +
+        d.innerHTML = '<div class="col-md-5"><select class="form-control form-control-sm t-item"' + (auto ? ' disabled' : '') + '>' + optThuoc(itemId, !!auto) + '</select></div>' +
             '<div class="col-md-2"><input type="number" min="1" step="1" class="form-control form-control-sm t-sl" value="' + (sl || 1) + '"' + (auto ? ' readonly' : '') + '></div>' +
             '<div class="col-md-4"><input class="form-control form-control-sm t-hd" placeholder="Hướng dẫn (liều, cách dùng...)" value="' + E(hd || '') + '"></div>' +
             '<div class="col-md-1">' + (auto ? '' : '<button class="btn btn-sm btn-outline-danger xoa-thuoc" type="button">&times;</button>') + '</div>';
@@ -221,9 +223,10 @@
         var x = e.target.closest('.xoa-thuoc');
         if (x) return x.closest('.dong-thuoc').remove();
         if (e.target.closest('#btnLuuPhieu')) luuPhieu(e.target.closest('#btnLuuPhieu'));
+        if (e.target.closest('#btnLuuIn')) luuPhieu(e.target.closest('#btnLuuIn'), true);
     });
 
-    function luuPhieu(btn) {
+    function luuPhieu(btn, inLuon) {
         var huong = document.getElementById('k_huong').value;
         var items = [];
         if (huong !== 'TRANSFER') {
@@ -251,12 +254,13 @@
         }
         PC.nutBan(btn, true, 'Đang lưu...');
         PC.api('POST', '/api/v1/medical/records', body).then(function (res) {
-            PC.nutBan(btn, false, 'Lưu phiếu khám và kết thúc lượt khám');
+            PC.nutBan(btn, false, inLuon ? 'Lưu và in phiếu khám' : 'Lưu phiếu khám và kết thúc lượt khám');
             if (!res.ok) return PC.alert('tbK', 'danger', PC.loi(res));
             formQ = null; dang = null;
             PC.alert('tb', 'success', res.data.message);
             nap(); // tải lại tồn kho, hàng đợi, lịch nhắc
             hienPhieu(res.data.record);
+            if (inLuon) setTimeout(function () { document.getElementById('btnIn').click(); }, 400);
         });
     }
 

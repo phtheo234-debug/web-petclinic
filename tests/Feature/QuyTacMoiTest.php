@@ -66,6 +66,23 @@ class QuyTacMoiTest extends TestCase
         $this->assertCount(1, $this->getJson('/medical/queue')->json('data'));
     }
 
+    public function test_ca_dat_lich_hien_trong_danh_sach_thu_phi_truoc_nhung_chua_vao_hang_doi_truoc_ngay_hen(): void
+    {
+        $this->postJson('/api/v1/public/bookings', [
+            'phone' => '0901234567', 'pet_id' => ThuCung::where('mathucung', 'TC0001')->value('pet_id'),
+            'loai_dich_vu' => 'MEDICAL', 'ngay_hen' => now()->addDays(3)->toDateString(), 'ca_hen' => 'SANG', 'gio_bat_dau' => '09:00',
+        ])->assertCreated();
+
+        $this->dangNhapNhanSu('nhanvien01');
+        $ds = collect($this->getJson('/payment/prepay-candidates')->assertOk()->json('data'));
+        $this->assertCount(1, $ds);
+        $this->assertSame('CHO_DONG_PHI', $ds[0]['trangthai']);
+        $this->assertNotNull($ds[0]['lich_hen']);
+
+        $this->postJson('/payment/prepay', ['pet_id' => $ds[0]['pet']['pet_id'], 'phuongthucthanhtoan' => 'TIEN_MAT'])->assertCreated();
+        $this->postJson('/medical/queue/' . $ds[0]['queue_id'] . '/enter')->assertStatus(422); // chưa đến ngày hẹn
+    }
+
     public function test_thu_tu_uu_tien_lich_hen_hom_nay_truoc_khach_khong_dat_lich(): void
     {
         $milo = ThuCung::where('mathucung', 'TC0001')->firstOrFail();

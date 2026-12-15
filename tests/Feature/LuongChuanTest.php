@@ -72,15 +72,18 @@ class LuongChuanTest extends TestCase
         $this->dangNhapNhanSu('nhanvien01');
         $this->assertNull($this->hangDoi('TC0001'));
         LichHenKhach::query()->update(['ngay_hen' => today()]);
-        $h = $this->hangDoi('TC0001');
-        $this->assertNotNull($h);
-        $this->assertTrue($h['co_lich_hen']);
+        $this->assertNull($this->hangDoi('TC0001')); // chưa đóng phí khám trước nên bác sĩ chưa thấy
 
         // TC 1.7: thu phí khám trước = 50.000đ
         $r = $this->postJson('/payment/prepay', ['pet_id' => $milo->pet_id, 'phuongthucthanhtoan' => 'TIEN_MAT'])->assertCreated();
         $this->assertSame(50000, (int) $r->json('invoice.tongtien'));
         $this->assertMatchesRegularExpression('/^HD\d{5}$/', $r->json('invoice.mahoadon'));
-        $this->assertTrue($this->hangDoi('TC0001')['da_thu_phi']);
+        $qid = HangDoiKham::where('pet_id', $milo->pet_id)->value('queue_id');
+        $this->postJson("/medical/queue/{$qid}/enter")->assertOk();
+        $h = $this->hangDoi('TC0001');
+        $this->assertNotNull($h);
+        $this->assertTrue($h['co_lich_hen']);
+        $this->assertTrue($h['da_thu_phi']);
 
         // TC 1.8 - 1.9: bác sĩ khám, kê Amoxicillin x10 và tiêm vắc-xin dại
         $this->dangNhapNhanSu('bacsi01');

@@ -44,11 +44,11 @@
                 <div class="col-sm-4 form-group"><label>Đơn giá (đ)</label><input id="f_gia" type="number" min="0" step="1000" class="form-control"></div>
                 <div class="col-sm-4 form-group" id="boxTon"><label>Số lượng tồn</label><input id="f_ton" type="number" min="0" class="form-control"></div>
                 <div class="col-12" id="boxThuoc" style="display:none"><div class="row">
-                    <div class="col-sm-4 form-group"><label>Dạng thuốc</label><input id="f_dang_thuoc" class="form-control" placeholder="Viên nén, siro, tiêm..."></div>
+                    <div class="col-sm-4 form-group" id="gDang"><label>Dạng thuốc</label><input id="f_dang_thuoc" class="form-control" placeholder="Viên nén, siro, tiêm..."></div>
                     <div class="col-sm-4 form-group"><label>Ngày sản xuất</label><input id="f_ngay_san_xuat" type="date" class="form-control"></div>
                     <div class="col-sm-4 form-group"><label>Hạn sử dụng</label><input id="f_han_su_dung" type="date" class="form-control"></div>
-                    <div class="col-12 form-group"><label>Công dụng</label><input id="f_cong_dung" class="form-control"></div>
-                    <div class="col-12 form-group"><label>Cách dùng</label><input id="f_cach_dung" class="form-control"></div>
+                    <div class="col-12 form-group" id="gCongDung"><label>Công dụng</label><input id="f_cong_dung" class="form-control"></div>
+                    <div class="col-12 form-group" id="gCachDung"><label>Cách dùng</label><input id="f_cach_dung" class="form-control"></div>
                 </div></div>
             </div>
         </div>
@@ -73,7 +73,7 @@
     function hom() { var d = new Date(), m = d.getMonth() + 1, x = d.getDate(); return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (x < 10 ? '0' : '') + x; }
 
     function thongTin(i) {
-        if (i.danhmuc !== 'THUOC' && i.danhmuc !== 'VAC_XIN') return '';
+        if (['THUOC', 'VAC_XIN', 'THUC_AN'].indexOf(i.danhmuc) < 0) return '';
         var h = PC.hsdTrangThai(i.han_su_dung) || {}, het = !!h.cam, dong = [];
         if (i.dang_thuoc) dong.push(E(i.dang_thuoc));
         if (i.ngay_san_xuat) dong.push('NSX ' + PC.ngay(i.ngay_san_xuat));
@@ -149,7 +149,9 @@
         document.getElementById('f_gia').value = i ? i.dongia : '';
         document.getElementById('f_ton').value = i ? i.soluongton : 0;
         document.getElementById('boxTon').style.display = SPA() ? 'none' : 'block';
-        document.getElementById('boxThuoc').style.display = (cur === 'THUOC' || cur === 'VAC_XIN') ? 'block' : 'none';
+        var coDate = cur === 'THUOC' || cur === 'VAC_XIN' || cur === 'THUC_AN', laThuoc = cur !== 'THUC_AN';
+        document.getElementById('boxThuoc').style.display = coDate ? 'block' : 'none';
+        ['gDang', 'gCongDung', 'gCachDung'].forEach(function (g) { document.getElementById(g).style.display = laThuoc ? '' : 'none'; });
         ['dang_thuoc', 'ngay_san_xuat', 'han_su_dung', 'cong_dung', 'cach_dung'].forEach(function (k) {
             var v = i && i[k] ? String(i[k]) : '';
             if (k === 'ngay_san_xuat' || k === 'han_su_dung') v = v.slice(0, 10);
@@ -167,7 +169,7 @@
             dongia: document.getElementById('f_gia').value
         };
         if (!spa) body.soluongton = document.getElementById('f_ton').value;
-        if (cur === 'THUOC' || cur === 'VAC_XIN') {
+        if (cur === 'THUOC' || cur === 'VAC_XIN' || cur === 'THUC_AN') {
             ['dang_thuoc', 'ngay_san_xuat', 'han_su_dung', 'cong_dung', 'cach_dung'].forEach(function (k) {
                 body[k] = document.getElementById('f_' + k).value || null;
             });

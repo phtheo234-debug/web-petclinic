@@ -69,5 +69,21 @@
     <script src="{{ asset('js/app.js') }}"></script>
     <script>document.addEventListener('DOMContentLoaded',function(){if(localStorage.getItem('customer_token')){var b=document.getElementById('btnKhachMenu');if(b){b.href='/account';b.innerHTML='<i class="fas fa-user mr-1"></i>Tài khoản của tôi';}}});</script>
 @stack('scripts')
-<script>if (localStorage.getItem('customer_token')) { var b = document.getElementById('btnKhachMenu'); if (b) { b.href = '/account'; b.innerHTML = '<i class=\
+        <style>
+        .pc-top{position:fixed;right:22px;bottom:26px;width:52px;height:52px;border-radius:50%;border:0;background:#f4b400;color:#3b2a00;font-size:1.25rem;box-shadow:0 6px 18px rgba(11,63,69,.3);cursor:pointer;display:none;align-items:center;justify-content:center;z-index:1050;transition:transform .15s}
+        .pc-top:hover{transform:translateY(-3px)}
+        .pc-top.show{display:flex}
+    </style>
+    <button type="button" id="pcTop" class="pc-top" aria-label="Lên đầu trang" title="Lên đầu trang"><i class="fas fa-arrow-up"></i></button>
+    <script>
+        (function () {
+            var b = document.getElementById('pcTop');
+            if (!b) return;
+            function toggleTop() { b.classList.toggle('show', (window.scrollY || document.documentElement.scrollTop) > 250); }
+            window.addEventListener('scroll', toggleTop, { passive: true });
+            toggleTop();
+            b.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        })();
+    </script>
+</body>
 </html>

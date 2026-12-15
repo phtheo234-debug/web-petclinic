@@ -16,6 +16,7 @@
     <h5 class="mb-0">Danh mục lồng</h5>
     <button id="btnThem" class="btn btn-primary" style="display:none"><i class="fas fa-plus mr-1"></i>Thêm lồng</button>
 </div>
+<input id="qLong" class="form-control mb-3" placeholder="Tìm lồng theo tên, mã lồng hoặc tên, mã thú cưng đang ở trong lồng">
 <div class="row" id="dsLong"></div>
 
 {{-- Modal thêm/sửa lồng --}}
@@ -99,8 +100,15 @@
         });
     }
 
+    function khopLong(c) {
+        var q = document.getElementById('qLong').value.trim().toLowerCase();
+        if (!q) return true;
+        var chuoi = [c.malong, c.ten_long].concat((c.thu_cung || []).map(function (p) { return p.mathucung + ' ' + p.ten_thucung; })).join(' ').toLowerCase();
+        return chuoi.indexOf(q) >= 0;
+    }
+
     function veLong() {
-        document.getElementById('dsLong').innerHTML = longs.map(function (c) {
+        document.getElementById('dsLong').innerHTML = longs.filter(khopLong).map(function (c) {
             var t = TT[c.trangthai] || ['secondary', c.trangthai];
             var thu = (c.thu_cung || []).map(function (p) {
                 return '<div class="small">' + E(p.mathucung) + ' · ' + E(p.ten_thucung) + ' (' + E(p.loai) + ', ' + E(p.cannang) + ' kg)</div>';
@@ -371,6 +379,7 @@
         });
     });
 
+    document.getElementById('qLong').addEventListener('input', PC.debounce(veLong, 200));
     lamMoi();
 </script>
 @endpush
