@@ -181,6 +181,64 @@ class CustomerAuthController extends Controller
         ], 201);
     }
 
+
+    /** Gửi OTP đặt lại mật khẩu cho tài khoản khách hàng. */
+    public function forgotPassword(Request $request)
+    {
+        $email = strtolower(trim((string) $request->input('email')));
+        $account = $email !== '' ? TaiKhoanKhach::where('email', $email)->first() : null;
+
+        if ($account && $account->trangthai === 'HOAT_DONG') {
+            $otp = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+            Cache::put('otp_quen_mk_khach:' . sha1($email), Hash::make($otp), 300);
+
+            try {
+                Mail::raw(
+                    "Mã OTP đặt lại mật khẩu Pet Clinic của bạn là: {$otp}. Mã có hiệu lực trong 5 phút.",
+                    fn ($m) => $m->to($account->email)->subject('Mã OTP đặt lại mật khẩu khách hàng')
+                );
+            } catch (\\Throwable $e) {
+                report($e);
+            }
+        }
+
+        return response()->json([
+            'message' => 'Nếu email hợp lệ, mã OTP đã được gửi. Mã có hiệu lực trong 5 phút.',
+        ]);
+    }
+
+    /** Xác thực OTP và đặt lại mật khẩu khách hàng. */
+    public function resetPassword(Request $request)
+    {
+        $d = $request->validate([
+            'email' => 'required|email',
+            'otp' => 'required|digits:6',
+            'mat_khau_moi' => 'required|string|confirmed',
+        ], [
+            'otp.digits' => 'Mã OTP gồm 6 chữ số.',
+            'mat_khau_moi.confirmed' => 'Nhập lại mật khẩu mới chưa khớp.',
+        ]);
+
+        if (!MatKhau::dat($d['mat_khau_moi'])) {
+            $this->loi('mat_khau_moi', MatKhau::THONG_BAO);
+        }
+
+        $email = strtolower(trim($d['email']));
+        $key = 'otp_quen_mk_khach:' . sha1($email);
+        $bamOtp = Cache::get($key);
+        $account = TaiKhoanKhach::where('email', $email)->first();
+
+        if (!$bamOtp || !Hash::check($d['otp'], $bamOtp) || !$account || $account->trangthai !== 'HOAT_DONG') {
+            return response()->json(['message' => 'Mã OTP không đúng hoặc đã hết hạn.'], 422);
+        }
+
+        $account->update(['mat_khau' => $d['mat_khau_moi']]);
+        $account->tokens()->delete();
+        Cache::forget($key);
+
+        return response()->json(['message' => 'Đặt lại mật khẩu thành công. Vui lòng đăng nhập lại.']);
+    }
+
     /** FR-CUS-02 */
     public function login(Request $request)
     {
