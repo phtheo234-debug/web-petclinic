@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Phòng khám thú y') | {{ config('app.name') }}</title>
+    <title>@yield('title', 'Phòng khám thú cưng') | {{ config('app.name') }}</title>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.2/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
@@ -60,7 +60,7 @@
                 </div>
             </div>
             <hr style="border-color:rgba(255,255,255,.15)">
-            <small>&copy; {{ date('Y') }} {{ config('app.name') }}. Đồ án hệ thống quản lý phòng khám thú y.</small>
+            <small>&copy; {{ date('Y') }} {{ config('app.name') }}. Đồ án hệ thống quản lý phòng khám thú cưng.</small>
         </div>
     </footer>
 

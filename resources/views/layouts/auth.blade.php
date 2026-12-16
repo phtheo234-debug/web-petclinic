@@ -17,7 +17,7 @@
             <span class="pc-logo" style="background:var(--pc-sun);color:#3b2a00"><i class="fas fa-paw"></i></span>{{ config('app.name') }}
         </a>
         <div>
-            <h2 class="text-white mb-3" style="font-size:2rem">Hệ thống quản lý<br>phòng khám thú y</h2>
+            <h2 class="text-white mb-3" style="font-size:2rem">Hệ thống quản lý<br>phòng khám thú cưng</h2>
             <p style="color:#d6eeeb;max-width:420px">Tiếp nhận, khám bệnh, nội trú, kho và thanh toán trong một nơi, giúp đội ngũ tập trung chăm sóc thú cưng.</p>
         </div>
     </aside>

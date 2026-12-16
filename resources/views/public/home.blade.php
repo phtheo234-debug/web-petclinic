@@ -138,7 +138,6 @@
                     <div class="form-group"><label for="b_ngay" class="req">Ngày hẹn (từ ngày kia trở đi)</label><input id="b_ngay" type="date" class="form-control"></div>
                     <label class="req">Khung giờ <span class="text-mute small">(mỗi khung nhận tối đa 3 lịch)</span></label>
                     <div id="slots" class="mb-3"></div>
-                    {{-- đã bỏ ô ghi chú --}}
                     <p class="small text-mute">Lịch được xác nhận tự động. Bạn có thể hủy chậm nhất lúc 17:00 ngày hôm trước ngày hẹn.</p>
                     <button class="btn btn-primary btn-block" id="btnDat"><i class="far fa-calendar-check mr-1"></i>Xác nhận đặt lịch</button>
                 </div>
