@@ -126,6 +126,9 @@ class QueueController extends Controller
                 return 'Lượt đăng ký đã phát sinh hóa đơn, không thể hủy tại đây.';
             }
 
+            // Giữ nguyên lịch hẹn, chỉ gỡ liên kết đến lượt đăng ký khám bị hủy.
+            LichHenKhach::where('queue_id', $id)->update(['queue_id' => null]);
+
             $h->delete();
             return null;
         });
