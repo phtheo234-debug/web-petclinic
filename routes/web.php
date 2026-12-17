@@ -18,7 +18,7 @@ Route::middleware('web.token')->group(function () {
     Route::view('/profile', 'profile');
 
     Route::view('/pets', 'pets.index');
-    Route::view('/medical', 'medical.index');
+    Route::view('/medical', 'medical.index')->middleware('web.role:QUAN_TRI,BAC_SI');
     Route::view('/cages', 'cages.index');
     Route::view('/inventory', 'inventory.index');
 
