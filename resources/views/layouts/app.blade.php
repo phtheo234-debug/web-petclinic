@@ -6,7 +6,7 @@
     $menu = [
         ['/dashboard', 'fa-chart-pie', 'Tổng quan', $tatCa],
         ['/pets', 'fa-paw', 'Thú cưng và chủ nuôi', $tatCa],
-        ['/medical', 'fa-stethoscope', 'Khám bệnh', $tatCa],
+        ['/medical', 'fa-stethoscope', 'Khám bệnh', ['QUAN_TRI', 'BAC_SI']],
         ['/cages', 'fa-procedures', 'Lồng lưu trú', $tatCa],
         ['/inventory', 'fa-boxes', 'Kho hàng và Spa', $tatCa],
         ['/payment', 'fa-cash-register', 'Thanh toán', ['QUAN_TRI', 'NHAN_VIEN']],
