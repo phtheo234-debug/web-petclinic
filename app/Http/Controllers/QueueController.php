@@ -112,6 +112,29 @@ class QueueController extends Controller
         ], $kq[1] ? 201 : 200);
     }
 
+    /** Hủy lượt đăng ký khám khi chưa thu phí và chưa vào hàng đợi. */
+    public function huyDangKy(int $id)
+    {
+        $ketQua = DB::transaction(function () use ($id) {
+            $h = HangDoiKham::lockForUpdate()->findOrFail($id);
+
+            if ($h->trangthai !== 'CHO_DONG_PHI') {
+                return 'Chỉ được hủy lượt đăng ký khi đang ở trạng thái chờ đóng phí.';
+            }
+
+            if ($h->invoice_id) {
+                return 'Lượt đăng ký đã phát sinh hóa đơn, không thể hủy tại đây.';
+            }
+
+            $h->delete();
+            return null;
+        });
+
+        return $ketQua
+            ? response()->json(['message' => $ketQua], 422)
+            : response()->json(['message' => 'Đã hủy đăng ký khám.']);
+    }
+
     public function vaoHangDoi(int $id)
     {
         $loi = DB::transaction(function () use ($id) {
