@@ -115,10 +115,11 @@ Route::prefix('v1')->group(function () {
 
             // Module 5: khám bệnh, đơn thuốc, tiêm phòng, phẫu thuật
             Route::get('surgeries', [SurgeryController::class, 'danhSach']);
-            Route::get('vaccination-types', [MedicalController::class, 'loaiVacXin']);
-            Route::get('vaccinations/schedule', [MedicalController::class, 'lichNhac']);
-            Route::get('medical/records/{id}', [MedicalController::class, 'show']);
+            // Chỉ Bác sĩ/Quản trị được xem dữ liệu chuyên môn và truy cập chức năng khám.
             Route::middleware('role:QUAN_TRI,BAC_SI')->group(function () {
+                Route::get('vaccination-types', [MedicalController::class, 'loaiVacXin']);
+                Route::get('vaccinations/schedule', [MedicalController::class, 'lichNhac']);
+                Route::get('medical/records/{id}', [MedicalController::class, 'show']);
                 Route::post('medical/records', [MedicalController::class, 'store']);
                 Route::post('medical/prescriptions', [MedicalController::class, 'keDon']);
             });
