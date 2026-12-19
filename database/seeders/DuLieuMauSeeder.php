@@ -23,7 +23,6 @@ class DuLieuMauSeeder extends Seeder
             'phone' => $chu->phone,
             'trangthai' => 'HOAT_DONG',
             'email_xac_thuc_luc' => now(),
-            'diem_tich_luy' => 0,
         ]);
 
         ThuCung::firstOrCreate(['mathucung' => 'TC0001'], [
