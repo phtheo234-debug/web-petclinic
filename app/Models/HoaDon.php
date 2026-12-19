@@ -36,9 +36,4 @@ class HoaDon extends Model
     {
         return $this->hasMany(ChiTietHoaDon::class, 'invoice_id', 'invoice_id');
     }
-
-    public function lichSuDiem()
-    {
-        return $this->hasOne(LichSuDiem::class, 'invoice_id', 'invoice_id');
-    }
 }
