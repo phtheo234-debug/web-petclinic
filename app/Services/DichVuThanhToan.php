@@ -9,7 +9,6 @@ use App\Models\HangDoiKham;
 use App\Models\HoaDon;
 use App\Models\KhoHang;
 use App\Models\LichHenKhach;
-use App\Models\LichSuDiem;
 use App\Models\LuotDichVuSpa;
 use App\Models\LuotLuuTru;
 use App\Models\PhieuKham;
@@ -25,7 +24,6 @@ class DichVuThanhToan
     public const PHI_KHAM = 50000;      // BR-10
     public const PHI_LUU_TRU = 50000;   // đồng giá mọi loại lồng, mỗi ngày
     public const NGOAI_KHAM = ['DICH_VU_SPA', 'THUC_AN', 'DO_DUNG'];
-    public const DIEM_MOI = 10000;      // 10.000đ = 1 điểm (Module 9)
 
     private static function loi(string $truong, string $msg): never
     {
@@ -223,33 +221,8 @@ class DichVuThanhToan
                 'ghichu' => $d['ghichu'] ?? null,
             ]);
         }
-        self::tichDiem($hd);
 
         return $hd;
-    }
-
-    /** FR-CUS-05: 10.000đ = 1 điểm, mỗi hóa đơn cộng đúng một lần. */
-    private static function tichDiem(HoaDon $hd): void
-    {
-        return; // đã bỏ tính năng tích điểm
-        if (!$hd->owner_id) {
-            return;
-        }
-        $acc = TaiKhoanKhach::where('owner_id', $hd->owner_id)->lockForUpdate()->first();
-        if (!$acc || $acc->trangthai !== 'HOAT_DONG') {
-            return;
-        }
-        $diem = intdiv((int) $hd->tongtien, self::DIEM_MOI);
-        if ($diem <= 0) {
-            return;
-        }
-        LichSuDiem::create([
-            'account_id' => $acc->account_id,
-            'invoice_id' => $hd->invoice_id,
-            'diem' => $diem,
-            'ghi_chu' => 'Tích điểm hóa đơn ' . $hd->mahoadon,
-        ]);
-        $acc->increment('diem_tich_luy', $diem);
     }
 
     /** FR-BILL-02: thanh toán tổng hợp và xuất viện. */
